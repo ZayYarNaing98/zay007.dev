@@ -56,6 +56,30 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
+/* Mystic night sky behind everything (under the background canvases):
+   indigo → violet with a dark vignette. A fixed layer rather than
+   background-attachment: fixed, which mobile Safari ignores. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 50%, rgba(6, 0, 16, 0.6) 100%),
+    radial-gradient(ellipse 90% 60% at 75% 0%, #2c1052 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 0% 100%, #1d0c44 0%, transparent 70%),
+    linear-gradient(180deg, #150729 0%, #1a0025 50%, #0e0019 100%);
+}
+
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(91, 33, 182, 0.09) 100%),
+    radial-gradient(ellipse 90% 60% at 75% 0%, #e9dafb 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 0% 100%, #fbecd2 0%, transparent 70%),
+    linear-gradient(180deg, #f2eafb 0%, #f5f0fa 50%, #faf3ea 100%);
+}
+
 /* Links are underlined (not just coloured) so they stay recognisable
    for colour-blind visitors; hover thickens the line as a second cue. */
 a {
