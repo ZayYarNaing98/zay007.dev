@@ -35,6 +35,8 @@ The site is a client SPA, so `npm run build` runs an extra `scripts/postbuild.mj
 - **`dist/llms.txt`** and **`dist/sitemap.xml`** are generated from `data`.
 - **`public/robots.txt`** (static) explicitly allows AI crawlers and points to the sitemap.
 
+The social preview card is `public/og-image.jpg` (1200×630), referenced by the `og:image` / `twitter:image` tags in `index.html`; regenerate it if the name, title or look changes. `theme-color` (browser bar) is set by the inline theme script in `index.html` and kept in sync by `src/theme.ts`.
+
 The canonical domain is hardcoded as `data.url` (`https://zayarnaing.com`) in `src/data.ts`; meta/OG/canonical tags in `index.html` use the same domain. Change both if the domain changes.
 
 ### View counter
@@ -52,7 +54,11 @@ Two CSS files, no CSS framework:
 
 No 3D library — everything is hand-rolled:
 
-- `src/Scene3D.tsx` — fixed full-viewport `<canvas>` behind the page: a rotating node network projected with simple perspective maths on a 2D context. Pointer tilts it, scroll pitches it; it pauses when the tab is hidden and draws one still frame under `prefers-reduced-motion`.
+- `src/SpellCircle.tsx` — the hero: a mystic spell circle (purple rings, gold code-glyph runes, star polygons, glowing core, sparks off the outer ring). Each layer is a flat disc tilted in 3D; an orthographic view of a plane is affine, so each layer is drawn in its own 2D coordinates via `ctx.setTransform`. Layers sit at different depths along the disc normal for parallax; hover speeds it up.
+- `src/Scene3D.tsx` — fixed full-viewport `<canvas>` behind the page in the same style: two huge faint sigil rings (same affine-plane technique) and rising gold embers. Pointer and scroll shift the layers by depth.
+- Both canvases pause when the tab is hidden and draw one still frame under `prefers-reduced-motion`.
+- Rune headings — `.section-heading::before` is a sigil drawn from the `--rune-sigil` SVG mask; the gold underline (`::after`) draws in on scroll via a named view timeline (`--heading`), fully drawn where unsupported.
+- Experience thread — an effect in `App.tsx` sets `--thread-px` / `--tip` on `.experience-list` and `data-lit` on each item as the reader scrolls (reading line = 60% of the viewport); CSS in the "Experience thread" block draws it.
 - `data-tilt` — any element with this attribute leans towards the pointer. One delegated `pointermove` listener in `App.tsx` sets `--rx`/`--ry`/`--mx`/`--my`; the `[data-tilt]` rule in `App.css` applies the transform. Do not put `overflow: hidden` on a tilt element (it flattens the `translateZ` layers).
 - Scroll-in swing (`swing-in`) is a CSS scroll-driven animation behind `@supports`, so pre-rendered content is never hidden without JS.
 

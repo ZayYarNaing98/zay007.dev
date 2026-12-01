@@ -15,13 +15,20 @@
     <meta property="og:description" content="Software and infrastructure engineer building reliable systems across the full stack." />
     <meta property="og:url" content="https://zayarnaing.com/" />
     <meta property="og:site_name" content="ZayYarNaing" />
+    <meta property="og:image" content="https://zayarnaing.com/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ZayYarNaing, Software Engineer / DevOps Engineer, beside a glowing spell circle of code glyphs" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ZayYarNaing — Software & Infrastructure Engineer" />
     <meta name="twitter:description" content="Software and infrastructure engineer building reliable systems across the full stack." />
+    <meta name="twitter:image" content="https://zayarnaing.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="ZayYarNaing, Software Engineer / DevOps Engineer, beside a glowing spell circle of code glyphs" />
 
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#150729" />
 
     <!-- Pick the theme before first paint: saved choice, else system setting, else dark. -->
     <script>
@@ -29,6 +36,8 @@
       try { t = localStorage.getItem('theme') } catch (e) {}
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
       document.documentElement.setAttribute('data-theme', t)
+      // Browser bar colour matches the top of the page's sky (kept in sync by src/theme.ts).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f2eafb' : '#150729')
     </script>
 
     <!-- Agent-readable resources -->

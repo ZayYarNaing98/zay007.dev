@@ -122,9 +122,16 @@
   gap: 6px;
 }
 
+/* A small rune sigil in place of '#': drawn as an SVG mask so it takes the
+   gold gradient, turning slowly (see the "Rune headings" block below). */
 .section-heading::before {
-  content: '#';
-  color: var(--accent);
+  content: '';
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: linear-gradient(135deg, var(--rune-gold), var(--accent));
+  -webkit-mask: var(--rune-sigil) center / contain no-repeat;
+  mask: var(--rune-sigil) center / contain no-repeat;
 }
 
 /* Quick facts, Links and Built by me sit closer together */
@@ -888,130 +895,20 @@ html { overflow-x: clip; }
 }
 .about-bio { color: var(--fg); font-size: 13px; line-height: 1.95; }
 
-/* The sculpture is a six-sided, translucent solid in a perspective scene. */
-.hero-sculpture { position: relative; min-width: 0; }
-.sculpture-stage {
-  position: relative;
-  width: 100%;
-  height: 400px;
-  transform-style: preserve-3d;
-  transition: transform 0.3s ease-out;
-  pointer-events: auto;
-}
-.sculpture-stage::before {
+/* Spell circle (src/SpellCircle.tsx): a canvas filling the hero's right column. */
+.spell-circle { position: relative; min-width: 0; height: 420px; }
+.spell-canvas { position: relative; display: block; width: 100%; height: 100%; }
+/* Warm amber glow behind the circle; scrolls with it. */
+.spell-circle::before {
   content: '';
   position: absolute;
-  width: 280px;
-  height: 280px;
-  top: 40px;
-  left: calc(50% - 140px);
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent), transparent 68%);
-  transform: translateZ(-90px);
-}
-.sculpture-floor {
-  position: absolute;
-  top: 55%;
-  left: 4%;
-  width: 92%;
-  height: 65%;
-  background-image: linear-gradient(var(--edge) 1px, transparent 1px), linear-gradient(90deg, var(--edge) 1px, transparent 1px);
-  background-size: 26px 26px;
-  transform: rotateX(70deg) rotateZ(-30deg) translateZ(-70px);
-  mask-image: radial-gradient(ellipse, #000 5%, transparent 70%);
-}
-.sculpture-float {
-  position: absolute;
-  top: 43%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  animation: core-float 7s ease-in-out infinite;
-}
-.core-cube {
-  position: absolute;
-  width: 112px;
-  height: 112px;
-  top: -56px;
-  left: -56px;
-  transform-style: preserve-3d;
-  transform: rotateX(-22deg) rotateY(-32deg) rotateZ(8deg);
-  animation: core-turn 26s linear infinite;
-}
-.cube-face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 80%, transparent);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 36%, transparent), color-mix(in srgb, var(--terminal-bg) 78%, transparent));
-  box-shadow: inset 0 0 26px color-mix(in srgb, var(--accent) 18%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
-  backface-visibility: hidden;
-}
-.cube-front { transform: translateZ(56px); }
-.cube-back { transform: rotateY(180deg) translateZ(56px); }
-.cube-right { transform: rotateY(90deg) translateZ(56px); }
-.cube-left { transform: rotateY(-90deg) translateZ(56px); }
-.cube-top { transform: rotateX(90deg) translateZ(56px); background: linear-gradient(135deg, #d8b4fe, #7c3aed); }
-.cube-bottom { transform: rotateX(-90deg) translateZ(56px); }
-.cube-mark { color: var(--fg); font-size: 30px; font-weight: 700; text-shadow: 0 0 20px var(--accent); }
-.cube-corner { position: absolute; width: 13px; height: 13px; border-color: var(--cyan); border-style: solid; }
-.cube-corner-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
-.cube-corner-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
-.orbit {
-  position: absolute;
-  top: calc(43% - 132px);
-  left: calc(50% - 132px);
-  width: 264px;
-  height: 264px;
+  inset: 4% 8%;
   border-radius: 50%;
-  border: 1px solid var(--edge);
-  transform-style: preserve-3d;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, rgba(124, 58, 237, 0.14) 38%, transparent 68%);
+  pointer-events: none;
 }
-.orbit-one { transform: rotateX(65deg) rotateY(-18deg); box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 10%, transparent); }
-.orbit-two { transform: rotateX(72deg) rotateY(58deg); border-color: color-mix(in srgb, var(--cyan) 30%, transparent); }
-.orbit::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 14px var(--cyan);
-}
-.floating-panel {
-  position: absolute;
-  border: 1px solid var(--edge);
-  border-radius: 10px;
-  background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 12%, var(--terminal-bg)), var(--panel));
-  box-shadow: 5px 8px 0 color-mix(in srgb, var(--accent) 8%, transparent), 0 24px 42px -20px #0009, inset 0 1px 0 #ffffff18;
-}
-.panel-code { top: 28px; right: -6px; width: 216px; transform: translateZ(-25px) rotateY(-16deg) rotateZ(7deg); }
-.panel-chrome { display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-.panel-chrome i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
-.panel-chrome > span { margin-left: auto; font-size: 8px; color: var(--muted); }
-.panel-code code { display: block; font-family: inherit; padding: 12px; font-size: 10px; line-height: 1.9; color: var(--fg); }
-.code-purple { color: var(--accent); }
-.code-cyan { color: var(--cyan); }
-.panel-deploy { bottom: 57px; left: 8px; display: flex; align-items: center; gap: 10px; padding: 12px 18px; transform: translateZ(65px) rotateY(12deg) rotateZ(-7deg); }
-.deploy-symbol { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--edge); border-radius: 7px; color: var(--cyan); font-size: 22px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.panel-deploy strong { display: block; font-size: 11px; font-weight: 500; }
-.panel-deploy small { display: block; color: var(--muted); font-size: 8px; margin-top: 3px; }
-.sculpture-coordinate { position: absolute; bottom: 0; width: 100%; text-align: center; font-size: 8px; letter-spacing: 0.16em; color: var(--muted); }
-.sculpture-spark { position: absolute; width: 9px; height: 9px; border: 1px solid var(--accent); transform: rotate(45deg); }
-.spark-one { top: 65px; left: 24px; }
-.spark-two { right: 30px; bottom: 95px; width: 5px; height: 5px; border-color: var(--cyan); }
-
-@keyframes core-turn {
-  from { transform: rotateX(-22deg) rotateY(-32deg) rotateZ(8deg); }
-  to { transform: rotateX(-22deg) rotateY(328deg) rotateZ(8deg); }
-}
-@keyframes core-float {
-  0%, 100% { transform: translateY(-8px); }
-  50% { transform: translateY(10px); }
+[data-theme="light"] .spell-circle::before {
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.14) 0%, rgba(124, 58, 237, 0.1) 38%, transparent 68%);
 }
 
 .link-value { overflow-wrap: anywhere; }
@@ -1043,39 +940,19 @@ html { overflow-x: clip; }
 [data-theme="light"] .terminal-bg { opacity: 0.22; }
 [data-theme="light"] .scene-3d { opacity: 0.55; }
 
+/* On narrow screens the content covers the whole width, so the terminal
+   sits behind the text: mute it to a faint texture. */
+@media (max-width: 768px) {
+  .terminal-bg { opacity: 0.22; }
+  [data-theme="light"] .terminal-bg { opacity: 0.1; }
+}
+
 /* Light surfaces need solid faces and crisp edges rather than neon glow. */
 [data-theme="light"] .about-name {
   text-shadow: 0 2px 0 var(--border);
 }
 
-[data-theme="light"] .floating-panel {
-  background: var(--panel);
-  box-shadow: 4px 6px 0 #ddd0e8, 0 18px 32px -20px #3d206066;
-}
 
-[data-theme="light"] .panel-chrome {
-  background: var(--tag-bg);
-  border-radius: 9px 9px 0 0;
-}
-
-[data-theme="light"] .code-purple { color: #5b21b6; }
-[data-theme="light"] .panel-chrome > span,
-[data-theme="light"] .panel-deploy small,
-[data-theme="light"] .sculpture-coordinate { color: #574366; }
-
-[data-theme="light"] .cube-face {
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  border-color: #5b21b6;
-  box-shadow: inset 0 0 18px #ffffff20;
-}
-
-[data-theme="light"] .cube-left,
-[data-theme="light"] .cube-right { background: #5b21b6; }
-[data-theme="light"] .cube-top { background: #c4a6f5; }
-[data-theme="light"] .cube-mark { color: #fff; text-shadow: none; }
-[data-theme="light"] .cube-top .cube-mark { color: #3d2060; }
-[data-theme="light"] .cube-corner { border-color: #e9d5ff; }
-[data-theme="light"] .orbit-two { border-color: #5793a0; }
 
 [data-theme="light"] .project-tile {
   background: var(--panel);
@@ -1107,10 +984,7 @@ html { overflow-x: clip; }
   .hero-section { grid-template-columns: 1fr; gap: 8px; }
   .hero-copy { max-width: 580px; }
   .about-title { max-width: none; }
-  .hero-sculpture { width: min(100%, 420px); margin: 0 auto; }
-  .sculpture-stage { height: 350px; }
-  .panel-deploy { bottom: 30px; }
-  .sculpture-coordinate { bottom: -5px; }
+  .spell-circle { width: min(100%, 460px); height: 360px; margin: 0 auto; }
   .about-name { font-size: 34px; }
 }
 @media (max-width: 540px) {
@@ -1122,14 +996,9 @@ html { overflow-x: clip; }
   .about-title { font-size: 10px; }
   .about-bio { font-size: 12px; }
   .btn { font-size: 11px; padding: 0 13px; }
-  .sculpture-stage { height: 340px; }
-  /* Narrow stage: shrink the cube and slide it down-left, and tuck the code
-     panel into the top-right corner, so the two no longer overlap. */
-  .sculpture-float { top: 55%; left: 42%; scale: 0.8; }
-  .orbit { top: calc(55% - 132px); left: calc(42% - 132px); }
-  .panel-code { right: 0; top: 6px; width: 172px; }
-  .panel-code code { font-size: 8px; }
-  .panel-deploy { left: 10px; bottom: 38px; }
+  /* Phones: no spell circle; the hero is just the text. */
+  .hero-section { min-height: 0; }
+  .spell-circle { display: none; }
   .projects-grid { grid-template-columns: 1fr; gap: 20px; }
   .project-art { height: 150px; }
   .project-tile { padding: 16px; }
@@ -1137,8 +1006,106 @@ html { overflow-x: clip; }
   .project-tile-url, .project-tile-desc { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .core-cube, .sculpture-float, .t-cursor { animation: none; }
+  .t-cursor { animation: none; }
   [data-tilt] { transform: none; }
   .btn:hover, .btn:active, .tag:hover { transform: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* ── Rune headings ───────────────────────────
+   The sigil turns slowly, and a gold underline draws itself in as the
+   heading scrolls into view (named view timeline, so ::after can use it).
+   Browsers without scroll-driven animations show the line fully drawn. */
+:root {
+  --rune-gold: #fbbf24;
+  --rune-sigil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='10.2'/%3E%3Ccircle cx='12' cy='12' r='6.4'/%3E%3Cpath d='M12 5.6 17.5 15.2H6.5Z' stroke-linejoin='round'/%3E%3Cpath d='M12 1v2.2M12 20.8V23M1 12h2.2M20.8 12H23M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+[data-theme="light"] { --rune-gold: #d97706; }
+
+.section-heading {
+  position: relative;
+  gap: 8px;
+  view-timeline: --heading block;
+}
+.section-heading::before {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--rune-gold) 55%, transparent));
+}
+.section-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rune-gold), color-mix(in srgb, var(--accent) 60%, transparent) 60%, transparent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--rune-gold) 45%, transparent);
+  transform-origin: left center;
+}
+/* On ruled headings the gold line runs along the grey rule. */
+.section-heading-ruled::after { bottom: -1px; width: 140px; }
+
+@keyframes rune-turn { to { transform: rotate(360deg); } }
+@keyframes rune-draw {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-heading::before { animation: rune-turn 14s linear infinite; }
+  @supports (animation-timeline: view()) {
+    .section-heading::after {
+      animation: rune-draw linear both;
+      animation-timeline: --heading;
+      animation-range: entry 30% cover 45%;
+    }
+  }
+}
+
+/* ── Experience thread ───────────────────────
+   A gold thread fills down the timeline as the reader scrolls, with a spark
+   at its tip; each dot lights up when the thread reaches it. App.tsx sets
+   --thread-px, --tip and data-lit; without JS the timeline stays as it was. */
+.experience-list::before,
+.experience-list::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.experience-list::before {
+  left: -1px;
+  top: 6px;
+  width: 2px;
+  height: var(--thread-px, 0px);
+  border-radius: 1px;
+  background: linear-gradient(180deg, var(--rune-gold), var(--accent));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--rune-gold) 50%, transparent);
+}
+.experience-list::after {
+  left: -4px;
+  top: calc(6px + var(--thread-px, 0px) - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rune-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rune-gold) 25%, transparent), 0 0 14px var(--rune-gold);
+  opacity: var(--tip, 0);
+  transition: opacity 0.3s;
+}
+.experience-item::before { z-index: 2; transition: background 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.experience-item[data-lit]::before {
+  background: var(--rune-gold);
+  border-color: var(--rune-gold);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rune-gold) 22%, transparent), 0 0 12px color-mix(in srgb, var(--rune-gold) 60%, transparent);
+}
+/* The current role keeps its green status dot, and pulses. */
+.experience-item.is-current::before {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+@keyframes node-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--ok) 0%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .experience-item.is-current::before { animation: node-pulse 2.4s ease-out infinite; }
 }

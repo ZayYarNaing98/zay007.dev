@@ -1,33 +1,38 @@
 import { useEffect, useRef } from 'react'
 
-// Decorative 3D background: a slowly rotating network of nodes, drawn on a
-// 2D canvas with a hand-rolled perspective projection (no WebGL, no deps).
-// The pointer tilts the network and scrolling pitches it. With
-// prefers-reduced-motion it renders a single still frame instead.
+// Decorative full-page background in the hero's mystic style: two huge, faint
+// sigil rings tilted in 3D, turning slowly, and gold embers rising through
+// the page. Drawn on a 2D canvas (no WebGL, no deps). Each ring is a flat
+// disc, so its orthographic view is an affine map set with ctx.setTransform.
+// The pointer and scrolling shift the layers by depth. It pauses when the tab
+// is hidden and draws one still frame under prefers-reduced-motion.
 
-interface Vec3 {
-  x: number
+interface Ember {
+  x: number // 0..1 across the viewport
+  y: number // 0..1 down the viewport
+  z: number // 0 = far, 1 = near
+  sway: number
+  phase: number
+}
+
+interface Sigil {
+  x: number // centre, as a fraction of the viewport
   y: number
-  z: number
+  size: number // radius, as a fraction of the larger viewport side
+  pitch: number
+  yaw: number
+  dir: 1 | -1
+  depth: number // how strongly it moves with pointer and scroll
 }
 
-interface Packet {
-  edge: number
-  t: number
-  speed: number
-}
+const SIGILS: Sigil[] = [
+  { x: 0.08, y: 0.78, size: 0.34, pitch: 0.95, yaw: 0.35, dir: 1, depth: 0.5 },
+  { x: 0.95, y: 0.2, size: 0.26, pitch: 0.75, yaw: -0.5, dir: -1, depth: 0.3 },
+]
 
-interface Scene {
-  nodes: Vec3[]
-  edges: [number, number][]
-  packets: Packet[]
-}
+const GLYPHS = ['{ }', '</>', '=>', '&&', '$', 'λ', 'git', '::', '++', '#!', '||', '~/']
 
-const NEIGHBOURS = 2
-const CAMERA = 2.6 // camera distance, in sphere radii
-const SPIN_SPEED = 0.05 // radians per second
-
-// Small seeded PRNG so the network has the same shape on every load.
+// Small seeded PRNG so the embers start in the same places on every load.
 function mulberry32(seed: number): () => number {
   let s = seed
   return () => {
@@ -38,55 +43,10 @@ function mulberry32(seed: number): () => number {
   }
 }
 
-function buildScene(count: number): Scene {
-  const rand = mulberry32(7)
-
-  // Nodes scattered through a spherical shell (radius 0.45–1).
-  const nodes: Vec3[] = []
-  for (let i = 0; i < count; i++) {
-    const u = rand() * 2 - 1
-    const phi = rand() * Math.PI * 2
-    const r = 0.45 + rand() * 0.55
-    const s = Math.sqrt(1 - u * u)
-    nodes.push({ x: r * s * Math.cos(phi), y: r * u, z: r * s * Math.sin(phi) })
-  }
-
-  // Link every node to its nearest neighbours.
-  const seen = new Set<string>()
-  const edges: [number, number][] = []
-  nodes.forEach((a, i) => {
-    const nearest = nodes
-      .map((b, j) => ({ j, d: (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2 }))
-      .filter((n) => n.j !== i)
-      .sort((p, q) => p.d - q.d)
-      .slice(0, NEIGHBOURS)
-    for (const { j } of nearest) {
-      const key = i < j ? `${i}-${j}` : `${j}-${i}`
-      if (!seen.has(key)) {
-        seen.add(key)
-        edges.push([i, j])
-      }
-    }
-  })
-
-  // "Packets" that travel along the links.
-  const packets: Packet[] = []
-  const packetCount = Math.round(count / 6)
-  for (let i = 0; i < packetCount; i++) {
-    packets.push({
-      edge: Math.floor(rand() * edges.length),
-      t: rand(),
-      speed: 0.25 + rand() * 0.45,
-    })
-  }
-
-  return { nodes, edges, packets }
-}
-
 export default function Scene3D({ dark }: { dark: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  // Kept across theme switches so the network does not jump back.
-  const spinRef = useRef(0)
+  // Kept across theme switches so the scene does not jump back.
+  const timeRef = useRef(0)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -94,94 +54,137 @@ export default function Scene3D({ dark }: { dark: boolean }) {
     if (!canvas || !ctx) return
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const scene = buildScene(window.innerWidth < 640 ? 56 : 110)
-    const nodeRgb = dark ? '192, 132, 252' : '124, 58, 237'
-    const packetRgb = dark ? '34, 211, 238' : '76, 29, 149'
-    const strength = dark ? 1 : 0.7
+    const ringRgb = dark ? '192, 132, 252' : '124, 58, 237'
+    const emberRgb = dark ? '251, 191, 36' : '217, 119, 6'
+    const coreRgb = dark ? '255, 237, 190' : '180, 83, 9'
+    const ringAlpha = dark ? 0.16 : 0.2
+
+    const rand = mulberry32(11)
+    const count = window.innerWidth < 640 ? 34 : 70
+    const embers: Ember[] = Array.from({ length: count }, () => ({
+      x: rand(),
+      y: rand(),
+      z: rand(),
+      sway: 0.004 + rand() * 0.012,
+      phase: rand() * Math.PI * 2,
+    }))
 
     let width = 0
     let height = 0
+    let dpr = 1
     let raf = 0
     let last = 0
     const pointer = { x: 0, y: 0 }
     const eased = { x: 0, y: 0 }
-    const projected = scene.nodes.map(() => ({ x: 0, y: 0, depth: 0 }))
 
-    const render = () => {
-      const radius = Math.max(420, Math.max(width, height) * 0.6)
-      const cx = width / 2
-      const cy = height / 2
-      const yaw = spinRef.current + eased.x * 0.5
-      const pitch = 0.35 + eased.y * 0.3 + window.scrollY * 0.0005
-      const cosY = Math.cos(yaw)
-      const sinY = Math.sin(yaw)
-      const cosX = Math.cos(pitch)
-      const sinX = Math.sin(pitch)
+    const drawSigil = (s: Sigil, t: number) => {
+      const R = Math.max(width, height) * s.size
+      const scroll = window.scrollY
+      const pitch = s.pitch + eased.y * 0.12 * s.depth + scroll * 0.0002 * s.dir
+      const yaw = s.yaw + eased.x * 0.2 * s.depth
+      const cp = Math.cos(pitch)
+      const sp = Math.sin(pitch)
+      const cw = Math.cos(yaw)
+      const sw = Math.sin(yaw)
+      const cx = s.x * width - eased.x * 30 * s.depth
+      const cy = s.y * height - eased.y * 20 * s.depth - scroll * 0.06 * s.depth
+      // Plane basis u = (cw, 0), v = (sp·sw, cp) on screen.
+      ctx.setTransform(cw * dpr, 0, sp * sw * dpr, cp * dpr, cx * dpr, cy * dpr)
 
-      scene.nodes.forEach((n, i) => {
-        // Rotate around Y (yaw), then X (pitch), then project.
-        const x = n.x * cosY + n.z * sinY
-        const z1 = n.z * cosY - n.x * sinY
-        const y = n.y * cosX - z1 * sinX
-        const z = n.y * sinX + z1 * cosX
-        const scale = CAMERA / (CAMERA + z)
-        const p = projected[i]
-        p.x = cx + x * radius * scale
-        p.y = cy + y * radius * scale
-        p.depth = (1 - z) / 2 // 1 = nearest, 0 = farthest
-      })
-
-      ctx.clearRect(0, 0, width, height)
-
-      ctx.lineWidth = 1
-      for (const [a, b] of scene.edges) {
-        const pa = projected[a]
-        const pb = projected[b]
-        const depth = (pa.depth + pb.depth) / 2
-        ctx.strokeStyle = `rgba(${nodeRgb}, ${(0.04 + depth * 0.2) * strength})`
-        ctx.beginPath()
-        ctx.moveTo(pa.x, pa.y)
-        ctx.lineTo(pb.x, pb.y)
+      const spin = t * 0.04 * s.dir
+      const stroke = (alpha: number, lw: number) => {
+        ctx.strokeStyle = `rgba(${ringRgb}, ${alpha * ringAlpha})`
+        ctx.lineWidth = lw
         ctx.stroke()
       }
 
-      for (const p of projected) {
-        ctx.fillStyle = `rgba(${nodeRgb}, ${(0.12 + p.depth * 0.43) * strength})`
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, 0.8 + p.depth * 2.2, 0, Math.PI * 2)
-        ctx.fill()
-      }
+      ctx.beginPath()
+      ctx.arc(0, 0, R, 0, Math.PI * 2)
+      stroke(1, 1.4)
+      ctx.beginPath()
+      ctx.arc(0, 0, R * 0.9, 0, Math.PI * 2)
+      stroke(0.8, 1)
+      ctx.beginPath()
+      ctx.arc(0, 0, R * 0.62, 0, Math.PI * 2)
+      stroke(0.7, 1)
 
-      for (const packet of scene.packets) {
-        const [a, b] = scene.edges[packet.edge]
-        const pa = projected[a]
-        const pb = projected[b]
-        const x = pa.x + (pb.x - pa.x) * packet.t
-        const y = pa.y + (pb.y - pa.y) * packet.t
-        const depth = pa.depth + (pb.depth - pa.depth) * packet.t
-        const alpha = (0.25 + depth * 0.55) * strength
-        ctx.fillStyle = `rgba(${packetRgb}, ${alpha * 0.18})`
+      // Tick marks on the outer band.
+      ctx.beginPath()
+      for (let i = 0; i < 96; i++) {
+        const a = spin + (i / 96) * Math.PI * 2
+        const l = i % 8 === 0 ? R * 0.06 : R * 0.025
+        ctx.moveTo(Math.cos(a) * R, Math.sin(a) * R)
+        ctx.lineTo(Math.cos(a) * (R - l), Math.sin(a) * (R - l))
+      }
+      stroke(0.7, 1)
+
+      // Octagram {8/3} inside, turning the other way.
+      ctx.beginPath()
+      for (let i = 0; i <= 8; i++) {
+        const a = -spin * 1.5 + (i * 3 * Math.PI * 2) / 8
+        const x = Math.cos(a) * R * 0.88
+        const y = Math.sin(a) * R * 0.88
+        if (i) ctx.lineTo(x, y)
+        else ctx.moveTo(x, y)
+      }
+      stroke(0.6, 1)
+
+      // Code-glyph runes between the outer rings.
+      const size = R * 0.042
+      ctx.font = `600 ${size}px ui-monospace, SFMono-Regular, Menlo, monospace`
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillStyle = `rgba(${ringRgb}, ${ringAlpha * 1.1})`
+      const runes = Math.floor((Math.PI * 2 * R * 0.95) / (size * 3.4))
+      for (let i = 0; i < runes; i++) {
+        ctx.save()
+        ctx.rotate(spin + (i / runes) * Math.PI * 2)
+        ctx.translate(0, -R * 0.95)
+        ctx.fillText(GLYPHS[i % GLYPHS.length], 0, 0)
+        ctx.restore()
+      }
+    }
+
+    const render = () => {
+      const t = timeRef.current
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, width, height)
+
+      for (const s of SIGILS) drawSigil(s, t)
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      if (dark) ctx.globalCompositeOperation = 'lighter'
+      for (const e of embers) {
+        const near = 0.35 + e.z * 0.65
+        const x = (e.x + Math.sin(t * 0.6 + e.phase) * e.sway) * width - eased.x * 26 * e.z
+        const y = e.y * height - eased.y * 16 * e.z
+        const flicker = 0.65 + 0.35 * Math.sin(t * 3 + e.phase * 3)
+        const alpha = (dark ? 0.75 : 0.55) * near * flicker
+        const r = 0.6 + e.z * 1.8
+        ctx.fillStyle = `rgba(${emberRgb}, ${alpha * 0.18})`
         ctx.beginPath()
-        ctx.arc(x, y, 3 + depth * 4, 0, Math.PI * 2)
+        ctx.arc(x, y, r * 4, 0, Math.PI * 2)
         ctx.fill()
-        ctx.fillStyle = `rgba(${packetRgb}, ${alpha})`
+        ctx.fillStyle = `rgba(${e.z > 0.7 ? coreRgb : emberRgb}, ${alpha})`
         ctx.beginPath()
-        ctx.arc(x, y, 1 + depth * 1.4, 0, Math.PI * 2)
+        ctx.arc(x, y, r, 0, Math.PI * 2)
         ctx.fill()
       }
+      ctx.globalCompositeOperation = 'source-over'
     }
 
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
-      spinRef.current += dt * SPIN_SPEED
+      timeRef.current += dt
       eased.x += (pointer.x - eased.x) * 0.05
       eased.y += (pointer.y - eased.y) * 0.05
-      for (const packet of scene.packets) {
-        packet.t += dt * packet.speed
-        if (packet.t >= 1) {
-          packet.t = 0
-          packet.edge = Math.floor(Math.random() * scene.edges.length)
+      for (const e of embers) {
+        // Nearer embers rise faster; they wrap round from the top.
+        e.y -= dt * (0.012 + e.z * 0.03)
+        if (e.y < -0.03) {
+          e.y = 1.03
+          e.x = Math.random()
         }
       }
       render()
@@ -200,12 +203,11 @@ export default function Scene3D({ dark }: { dark: boolean }) {
     }
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
       width = window.innerWidth
       height = window.innerHeight
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       render()
     }
 

@@ -14,8 +14,12 @@ function saved(): string | null {
   }
 }
 
+// Browser bar colours: the top of the page's sky in each theme (see index.css).
+const BAR = { dark: '#150729', light: '#f2eafb' }
+
 function apply(dark: boolean) {
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? BAR.dark : BAR.light)
   listeners.forEach(notify => notify())
 }
 

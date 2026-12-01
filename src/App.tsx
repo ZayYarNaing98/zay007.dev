@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import './App.css'
 import Scene3D from './Scene3D'
-import HeroSculpture from './HeroSculpture'
+import SpellCircle from './SpellCircle'
 import TerminalBg from './TerminalBg'
 import ViewCount from './ViewCount'
 import { data } from './data'
@@ -107,6 +107,50 @@ function MoonIcon() {
 
 export default function App() {
   const [dark, toggleTheme] = useDarkTheme()
+  const timelineRef = useRef<HTMLOListElement>(null)
+
+  // Experience thread: fill the timeline down to the reader's position (60%
+  // of the viewport) and light each dot as the thread passes it. Sets CSS
+  // variables and data-lit only, so React's markup is never touched.
+  useEffect(() => {
+    const list = timelineRef.current
+    if (!list) return
+    const items = [...list.querySelectorAll<HTMLElement>('.experience-item')]
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const NODE_TOP = 6 // matches .experience-item::before top / thread top
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const last = items[items.length - 1]
+      const end = last ? last.offsetTop : 0
+      const reach = still ? end : window.innerHeight * 0.6 - list.getBoundingClientRect().top - NODE_TOP
+      const px = Math.max(0, Math.min(end, reach))
+      list.style.setProperty('--thread-px', `${px.toFixed(1)}px`)
+      list.style.setProperty('--tip', px > 0 && px < end ? '1' : '0')
+      for (const item of items) {
+        if (item.offsetTop <= px) item.dataset.lit = ''
+        else delete item.dataset.lit
+      }
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    if (still) return
+    // Opening "more achievements" changes the list's height without a scroll.
+    const observer = new ResizeObserver(schedule)
+    observer.observe(list)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [])
 
   // 3D tilt: any [data-tilt] element leans towards the pointer. One delegated
   // listener writes CSS variables; App.css turns them into the transform.
@@ -195,7 +239,7 @@ export default function App() {
               </a>
             </div>
           </div>
-          <HeroSculpture />
+          <SpellCircle dark={dark} />
         </section>
 
         {/* Quick facts */}
@@ -270,7 +314,7 @@ export default function App() {
         {/* Experience */}
         <section className="section" aria-labelledby="experience-heading">
           <h2 className="section-heading section-heading-ruled" id="experience-heading">Experience</h2>
-          <ol className="experience-list">
+          <ol className="experience-list" ref={timelineRef}>
             {data.experience.map((job) => {
               const current = job.period.includes('Present')
               const shown = job.highlights.slice(0, HIGHLIGHTS_SHOWN)
