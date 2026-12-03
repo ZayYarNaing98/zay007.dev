@@ -173,3 +173,8 @@
   [data-style="spider"] .skill-tags { margin-top: 8px; }
   [data-style="spider"] .sh-swing { --reach: 27deg; }
 }
+/* The narrowest phones: keeps the slanted name inside its box. */
+@media (max-width: 350px) {
+  [data-style="spider"] .about-header { gap: 14px; }
+  [data-style="spider"] .about-name { font-size: 20px; }
+}
