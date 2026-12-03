@@ -1,14 +1,19 @@
 import { useEffect, useRef } from 'react'
 import './App.css'
+import './themes.css'
 import './anime.css'
+import './spider.css'
+import './alien.css'
+import AlienHero from './AlienHero'
 import AnimeHero from './AnimeHero'
 import Petals from './Petals'
 import Scene3D from './Scene3D'
 import SpellCircle from './SpellCircle'
+import SpiderHero, { SpiderBackground } from './SpiderHero'
 import TerminalBg from './TerminalBg'
 import ViewCount from './ViewCount'
 import { data } from './data'
-import { STYLES, useDarkTheme, useStyle } from './theme'
+import { STYLES, useDarkTheme, useStyle, type Style } from './theme'
 
 // Highlights beyond this count are tucked into a <details> toggle.
 // They stay in the pre-rendered HTML, so crawlers still see them.
@@ -106,6 +111,46 @@ function MoonIcon() {
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
     </svg>
   )
+}
+
+// Alien theme spores: left edge in %, seconds per rise, head start in seconds.
+const SPORES = [[4, 19, 3], [11, 26, 17], [19, 22, 9], [33, 30, 21], [48, 24, 5], [62, 28, 14], [78, 21, 11], [87, 27, 24], [94, 18, 7]]
+
+function background(style: Style, dark: boolean) {
+  switch (style) {
+    case 'anime':
+      return <Petals dark={dark} />
+    case 'spider':
+      return <SpiderBackground />
+    case 'alien':
+      return (
+        <div className="alien-bg" aria-hidden="true">
+          {SPORES.map(([left, seconds, start]) => (
+            <span key={left} style={{ left: `${left}%`, animationDuration: `${seconds}s`, animationDelay: `-${start}s` }} />
+          ))}
+        </div>
+      )
+    default:
+      return (
+        <>
+          <Scene3D dark={dark} />
+          <TerminalBg />
+        </>
+      )
+  }
+}
+
+function hero(style: Style, dark: boolean) {
+  switch (style) {
+    case 'anime':
+      return <AnimeHero />
+    case 'spider':
+      return <SpiderHero />
+    case 'alien':
+      return <AlienHero />
+    default:
+      return <SpellCircle dark={dark} />
+  }
 }
 
 // The anime theme adds a Japanese label to each section heading.
@@ -209,22 +254,18 @@ export default function App() {
 
   return (
     <>
-      {anime ? (
-        <Petals dark={dark} />
-      ) : (
-        <>
-          <Scene3D dark={dark} />
-          <TerminalBg />
-        </>
-      )}
+      {background(style, dark)}
       <div className="theme-controls">
-        <div className="style-picker" role="group" aria-label="Theme">
+        <select
+          className="style-picker"
+          aria-label="Theme"
+          value={style}
+          onChange={(e) => chooseStyle(e.target.value as Style)}
+        >
           {STYLES.map((s) => (
-            <button key={s.id} type="button" aria-pressed={s.id === style} onClick={() => chooseStyle(s.id)}>
-              {s.label}
-            </button>
+            <option key={s.id} value={s.id}>{s.label}</option>
           ))}
-        </div>
+        </select>
         <button
           className="theme-toggle"
           onClick={toggleTheme}
@@ -264,7 +305,7 @@ export default function App() {
               </a>
             </div>
           </div>
-          {anime ? <AnimeHero /> : <SpellCircle dark={dark} />}
+          {hero(style, dark)}
         </section>
 
         {/* Quick facts */}

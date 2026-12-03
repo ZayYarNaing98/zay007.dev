@@ -4,12 +4,14 @@ import { useSyncExternalStore } from 'react'
 // data-theme (dark or light). An inline script in index.html sets both before
 // first paint (saved choice, else the default), so these hooks only read them
 // back and keep them in sync.
-export type Style = 'mystic' | 'anime'
+export type Style = 'mystic' | 'anime' | 'spider' | 'alien'
 
 /** The looks on offer, in picker order. The first one is the default. */
 export const STYLES: { id: Style; label: string }[] = [
   { id: 'mystic', label: 'Mystic' },
   { id: 'anime', label: 'Anime' },
+  { id: 'spider', label: 'Spider' },
+  { id: 'alien', label: 'Alien' },
 ]
 
 const THEME_KEY = 'theme'
@@ -37,10 +39,12 @@ function save(key: string, value: string) {
 const BAR: Record<Style, { dark: string; light: string }> = {
   mystic: { dark: '#150729', light: '#f2eafb' },
   anime: { dark: '#10132e', light: '#8fd0f5' },
+  spider: { dark: '#0a1130', light: '#b9d6ff' },
+  alien: { dark: '#050b07', light: '#e9f7e6' },
 }
 
 const isDark = () => root().getAttribute('data-theme') !== 'light'
-const getStyle = (): Style => (root().getAttribute('data-style') === 'anime' ? 'anime' : 'mystic')
+const getStyle = (): Style => STYLES.find(s => s.id === root().getAttribute('data-style'))?.id ?? 'mystic'
 
 function apply(style: Style, dark: boolean) {
   root().setAttribute('data-style', style)

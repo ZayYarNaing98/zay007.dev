@@ -15,7 +15,7 @@ Source: [github.com/ZayYarNaing98/zay007.dev](https://github.com/ZayYarNaing98/z
 ## Features
 
 - Animated Linux terminal background (`zayyarnaing@zay007:~$`)
-- Two themes to pick from: Mystic (default) and Anime
+- Four themes to pick from: Mystic (default), Anime, Spider and Alien
 - Dark / light mode for both, following the system setting
 - Fully responsive — mobile, tablet, desktop
 - Monospace design with purple accent theme

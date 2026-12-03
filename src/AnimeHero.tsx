@@ -10,8 +10,8 @@ const GROUND = 352
 
 export default function AnimeHero() {
   return (
-    <div className="anime-hero" aria-hidden="true">
-      <div className="anime-panel" data-tilt>
+    <div className="anime-hero art-hero" aria-hidden="true">
+      <div className="art-panel" data-tilt>
         <svg viewBox="0 0 480 460" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="ah-sky" x1="0" y1="0" x2="0" y2="1">
@@ -117,7 +117,7 @@ export default function AnimeHero() {
             <path fill="var(--scarf)" d="M278 367q9 5 18 0v5q-9 5-18 0Z" />
           </g>
         </svg>
-        <span className="anime-sfx" lang="ja">ヒュウウ</span>
+        <span className="art-sfx" lang="ja">ヒュウウ</span>
       </div>
     </div>
   )

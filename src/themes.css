@@ -1,0 +1,74 @@
+/* Shared by every look except Mystic: an illustrated hero panel, and page
+   sections as panels with a label on their top edge. Colours and outlines
+   come from each look's own file. The theme picker is at the end. */
+[data-style]:not([data-style="mystic"]) .terminal-bg { display: none; }
+[data-style]:not([data-style="mystic"]) .hero-section { gap: 40px; }
+[data-style]:not([data-style="mystic"]) .section { margin-bottom: 52px; }
+[data-style]:not([data-style="mystic"]) .section:not(.hero-section) { padding: 24px 26px 26px; }
+[data-style]:not([data-style="mystic"]) .hero-copy { padding: 24px; }
+[data-style]:not([data-style="mystic"]) .section-heading::after { display: none; }
+/* Flat, so the tilted art is not cut off where it passes behind its backdrop. */
+[data-style]:not([data-style="mystic"]) .project-art { transform-style: flat; }
+[data-style]:not([data-style="mystic"]) .project-art-grid { display: none; }
+
+.art-hero { min-width: 0; }
+.art-panel { position: relative; height: 430px; }
+.art-panel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 10px 10px 0 var(--accent);
+}
+.art-sfx {
+  position: absolute;
+  bottom: 22px;
+  left: -14px;
+  font-size: 38px;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--rune-gold);
+  -webkit-text-stroke: 7px var(--ink);
+  paint-order: stroke fill;
+  transform: translateZ(40px) rotate(-6deg);
+}
+[data-theme="light"] .art-sfx { -webkit-text-stroke-color: #ffffff; }
+
+@media (max-width: 850px) {
+  .art-hero { width: min(100%, 480px); margin: 12px auto 0; padding-right: 10px; }
+  .art-panel { height: 380px; }
+}
+@media (max-width: 540px) {
+  .art-panel { height: 300px; }
+  .art-sfx { left: -4px; bottom: 16px; font-size: 28px; }
+  [data-style]:not([data-style="mystic"]) .hero-copy { padding: 18px 16px 22px; }
+  [data-style]:not([data-style="mystic"]) .section:not(.hero-section) { padding: 22px 16px; }
+}
+
+/* ── Theme picker (every look) ── */
+.theme-controls { position: fixed; top: 20px; right: 24px; z-index: 10; display: flex; gap: 8px; }
+.theme-controls .theme-toggle { position: static; }
+.style-picker {
+  appearance: none;
+  height: 44px;
+  padding: 0 34px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 18px center / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentColor 50%) right 13px center / 5px 5px no-repeat, var(--terminal-bg);
+  color: var(--fg);
+  font-family: inherit;
+  /* 16px on touch screens, or iOS zooms the page in. */
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.style-picker:hover { border-color: var(--accent); }
+.style-picker:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.style-picker option { background: var(--terminal-bg); color: var(--fg); }
+[data-style]:not([data-style="mystic"]) :is(.style-picker, .theme-toggle) { border: 2px solid var(--ink); }
+[data-style="alien"]:not([data-style="mystic"]) :is(.style-picker, .theme-toggle) { border-color: var(--accent); }
+@media (pointer: coarse) { .style-picker { font-size: 16px; } }
+@media (max-width: 850px) { .theme-controls { top: 10px; right: 14px; } }

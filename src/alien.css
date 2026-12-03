@@ -1,0 +1,137 @@
+/* Alien theme (data-style="alien"): black metal and neon green, in the spirit
+   of a transforming wrist device. Only overrides live here. */
+[data-style="alien"] {
+  --terminal-bg: #0a120c;
+  --fg: #ecfbe9;
+  --muted: #9fbd9f;
+  --border: #2b4a30;
+  --tag-bg: #16291a;
+  --tag-fg: #d3f7cc;
+  --accent: #7dff3a;
+  --link: #8dff52;
+  --link-hover: #e2ffd2;
+  --on-accent: #0a1a04;
+  --ok: #6ff0d0;
+  --surface: #122017;
+  --toggle-bg: #122017;
+  --toggle-hover: #1e3525;
+  --rune-gold: #c8ff3a;
+  --ink: #020503;
+  --paper: #0d1710;
+
+  --glow: #7dff3a;
+  --space: #07140a;
+  --ray: rgba(125, 255, 58, 0.16);
+  --strap: #1b211d;
+  --strap-light: #4ac21c;
+  --case: #cfd8d0;
+  --case-dark: #161c18;
+  --dial-1: #d6ff9e;
+  --dial-2: #5fe01f;
+  --creature: #0a1a04;
+}
+[data-style="alien"][data-theme="light"] {
+  --terminal-bg: #e9f7e6;
+  --fg: #12200f;
+  --muted: #4a6146;
+  --border: #b9d6b2;
+  --tag-bg: #e6f6e0;
+  --tag-fg: #1f4a12;
+  --accent: #2c7a0b;
+  --link: #276d0a;
+  --link-hover: #123a03;
+  --on-accent: #ffffff;
+  --ok: #0b7a68;
+  --surface: #f4fbf2;
+  --toggle-bg: #ffffff;
+  --toggle-hover: #dcf2d5;
+  --rune-gold: #4d9c10;
+  --ink: #12200f;
+  --paper: #ffffff;
+
+  --glow: #5fd41f;
+  --space: #d9f5cf;
+  --ray: rgba(60, 160, 20, 0.2);
+  --case: #ffffff;
+}
+
+[data-style="alien"] body::before {
+  background:
+    linear-gradient(rgba(125, 255, 58, 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(125, 255, 58, 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(ellipse 70% 55% at 80% 10%, #16401b 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, #0f3a22 0%, transparent 70%),
+    #050b07;
+}
+[data-style="alien"][data-theme="light"] body::before {
+  background:
+    linear-gradient(rgba(44, 122, 11, 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(44, 122, 11, 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(ellipse 70% 55% at 80% 10%, #c4f0b0 0%, transparent 70%),
+    #e9f7e6;
+}
+
+/* ── Page background: spores drifting up ── */
+.alien-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.alien-bg span { position: absolute; bottom: -20px; width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 14px 3px var(--glow); opacity: 0.55; }
+@keyframes al-rise { to { transform: translate(30px, calc(-100vh - 60px)); } }
+
+/* ── Hero ── */
+.al-rays { fill: var(--ray); }
+.al-lights { fill: var(--glow); }
+.al-ticks { fill: none; stroke: var(--glow); stroke-width: 2.5; opacity: 0.8; }
+.al-shine { fill: none; stroke: #ffffff; stroke-width: 6; stroke-linecap: round; opacity: 0.6; }
+.al-creatures path + path { opacity: 0; }
+.al-flash { fill: #f4ffe8; opacity: 0; }
+[data-style="alien"] .art-panel svg { border-color: var(--accent); border-radius: 18px; box-shadow: 0 0 34px -4px color-mix(in srgb, var(--glow) 60%, transparent); }
+
+/* Each creature shows for a quarter of the 10s loop; the flash hides the swap. */
+@keyframes al-creature {
+  0%, 24.9% { opacity: 1; }
+  25%, 100% { opacity: 0; }
+}
+@keyframes al-flash {
+  0% { opacity: 1; }
+  18%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes al-turn { to { transform: rotate(360deg); } }
+@keyframes al-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: no-preference) {
+  .al-creatures path { opacity: 0; animation: al-creature 10s infinite; }
+  .al-flash { animation: al-flash 2.5s infinite; }
+  .al-rays { animation: al-turn 60s linear infinite; }
+  .al-ticks { animation: al-turn 40s linear infinite reverse; }
+  .al-lights { animation: al-pulse 2.5s ease-in-out infinite; }
+  .alien-bg span { animation: al-rise linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alien-bg { display: none; }
+}
+
+/* ── Device panels ── */
+[data-style="alien"] .section:not(.hero-section),
+[data-style="alien"] .hero-copy {
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--paper));
+  border-radius: 18px 4px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, var(--paper)), var(--paper) 40%);
+  box-shadow: 0 0 24px -8px color-mix(in srgb, var(--glow) 55%, transparent), inset 0 0 0 4px var(--terminal-bg);
+}
+[data-style="alien"] .section-heading {
+  width: fit-content;
+  margin: -38px 0 20px -8px;
+  padding: 5px 18px 5px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--terminal-bg);
+  color: var(--link);
+  font-weight: 800;
+}
+[data-style="alien"] .section-heading::before { border-radius: 50%; background: radial-gradient(circle, var(--dial-1) 0 25%, var(--glow) 30% 55%, var(--case-dark) 60%); -webkit-mask: none; mask: none; filter: drop-shadow(0 0 4px var(--glow)); }
+[data-style="alien"] .about-name { font-weight: 900; letter-spacing: -1px; text-shadow: 0 0 18px color-mix(in srgb, var(--glow) 65%, transparent); }
+[data-style="alien"][data-theme="light"] .about-name { text-shadow: 2px 2px 0 #b5ec9c; }
+[data-style="alien"] .about-avatar { border: 2px solid var(--accent); }
+[data-style="alien"] .btn { border-radius: 999px; }
+[data-style="alien"] .project-tile { border: 2px solid var(--border); border-radius: 14px 4px; background: var(--surface); box-shadow: none; }
+[data-style="alien"] .project-tile:hover { border-color: var(--accent); box-shadow: 0 0 24px -4px color-mix(in srgb, var(--glow) 60%, transparent); }
+[data-style="alien"] .project-art { border-radius: 10px 3px; background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--glow) 32%, transparent), transparent 65%), var(--terminal-bg); }
