@@ -71,7 +71,6 @@ export const data: PortfolioData = {
     { label: 'CV', href: '/zayarnaing-cv.pdf', display: 'Download CV (PDF)', download: true },
   ],
   projects: [
-    { name: 'Portfolio', href: 'https://zayarnaing.com', description: 'This site — portfolio and CV.' },
     { name: 'Vim TypeTutor', href: 'https://vim.zayarnaing.com', description: 'Learn Vim in your browser with a real editor.' },
     { name: 'UNO No Mercy', href: 'https://uno.zayarnaing.com', description: "Real-time multiplayer UNO Show 'Em No Mercy for 2–10 players." },
   ],

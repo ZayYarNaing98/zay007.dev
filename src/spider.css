@@ -166,7 +166,7 @@
   [data-style="spider"] .section-facts .fact { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; }
   [data-style="spider"] .art-panel { height: auto; aspect-ratio: 960 / 440; }
   [data-style="spider"] .hero-copy { width: 620px; margin: -96px 0 0 34px; }
-  [data-style="spider"] .projects-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+  [data-style="spider"] .projects-grid { grid-template-columns: 1.5fr 1fr; }
   [data-style="spider"] .experience-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   [data-style="spider"] .skills-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
   [data-style="spider"] .skill-group { display: block; }
