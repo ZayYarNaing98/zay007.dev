@@ -912,7 +912,7 @@ html { overflow-x: clip; }
 }
 
 .link-value { overflow-wrap: anywhere; }
-.projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .projects-grid > li { min-width: 0; }
 .project-tile { padding: 14px; border-radius: 12px; gap: 10px; background: var(--surface); box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 14%, var(--terminal-bg)), 0 18px 30px -20px #0009; }
 .project-tile:hover { box-shadow: 0 7px 0 color-mix(in srgb, var(--accent) 30%, var(--terminal-bg)), 0 24px 38px -18px color-mix(in srgb, var(--accent) 30%, #000); }
@@ -922,10 +922,6 @@ html { overflow-x: clip; }
 .project-art { display: grid; place-items: center; position: relative; height: 140px; margin: -2px -2px 4px; border-radius: 8px; border: 1px solid var(--border); background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), var(--terminal-bg); transform-style: preserve-3d; transform: translateZ(22px); }
 .project-art-grid { position: absolute; inset: 40% 10% -5%; background-image: linear-gradient(var(--edge) 1px, transparent 1px), linear-gradient(90deg, var(--edge) 1px, transparent 1px); background-size: 16px 16px; transform: perspective(200px) rotateX(60deg); mask-image: radial-gradient(ellipse, #000, transparent 70%); }
 .project-art-number { position: absolute; right: 10px; top: 8px; color: var(--muted); font-size: 8px; letter-spacing: 0.1em; }
-.mini-stack { position: relative; width: 72px; height: 64px; transform-style: preserve-3d; transform: translateZ(45px) rotateX(52deg) rotateZ(-35deg); }
-.mini-stack > span { position: absolute; inset: 0; border: 1px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 18%, var(--terminal-bg)); box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 20%, var(--terminal-bg)); }
-.mini-stack > span:nth-child(2) { transform: translateZ(18px); }
-.mini-stack > span:nth-child(3) { transform: translateZ(36px); display: grid; place-items: center; color: var(--fg); font-size: 25px; background: color-mix(in srgb, var(--accent) 55%, var(--terminal-bg)); }
 .mini-terminal { position: relative; display: flex; flex-direction: column; width: 130px; padding: 8px 10px; border: 1px solid color-mix(in srgb, var(--cyan) 50%, transparent); border-radius: 6px; background: var(--panel); transform: translateZ(35px) perspective(400px) rotateY(-20deg) rotateX(12deg); box-shadow: 5px 7px 0 color-mix(in srgb, var(--cyan) 14%, var(--terminal-bg)), 0 18px 30px #0004; }
 .mini-terminal > span { color: var(--cyan); font-size: 5px; letter-spacing: 2px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
 .mini-terminal strong { color: var(--cyan); font-size: 26px; font-weight: 500; padding-top: 4px; }

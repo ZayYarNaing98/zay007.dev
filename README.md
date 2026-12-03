@@ -2,7 +2,7 @@
 
 Personal portfolio site for **ZayYarNaing**, Software Engineer & Infrastructure Engineer.
 
-Live: [zay007-dev.zayarnaing-pp.workers.dev](https://zay007-dev.zayarnaing-pp.workers.dev)  
+Live: [zayarnaing.com](https://zayarnaing.com)  
 Source: [github.com/ZayYarNaing98/zay007.dev](https://github.com/ZayYarNaing98/zay007.dev.git)
 
 ## Stack

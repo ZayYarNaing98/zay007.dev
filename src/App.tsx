@@ -389,8 +389,6 @@ export default function App() {
                   <span className={`project-art project-art-${index}`} aria-hidden="true">
                     <span className="project-art-grid" />
                     {index === 0 ? (
-                      <span className="mini-stack"><span /><span /><span>{'</>'}</span></span>
-                    ) : index === 1 ? (
                       <span className="mini-terminal"><span>● ● ●</span><strong>:wq<span className="mini-cursor">▌</span></strong><small>vim / type / repeat</small></span>
                     ) : (
                       <span className="mini-cards"><span>+4</span><span>↻</span><span>+10</span></span>
