@@ -52,7 +52,7 @@ Two CSS files, no CSS framework:
 
 ### Themes
 
-Two independent choices on `<html>`: `data-style` (the look: `mystic`, the default, `anime`, `spider`, `alien`, `robocat`, `bat` or `banana`) and `data-theme` (`dark` or `light`). The inline script in `index.html` sets both before first paint and `src/theme.ts` keeps them in sync; the browser bar colours are in both files.
+Two independent choices on `<html>`: `data-style` (the look: `mystic`, the default, `anime`, `spider`, `alien`, `robocat`, `bat`, `banana` or `frost`) and `data-theme` (`dark` or `light`). The inline script in `index.html` sets both before first paint and `src/theme.ts` keeps them in sync; the browser bar colours are in both files.
 
 - `mystic`: the spell-circle look described below. It is also what gets pre-rendered.
 - `anime`: an original manga-panel scene (`src/AnimeHero.tsx`, inline SVG coloured by CSS variables), falling petals (`src/Petals.tsx`) and overrides in `src/anime.css`.
@@ -62,6 +62,7 @@ Two independent choices on `<html>`: `data-style` (the look: `mystic`, the defau
 - `robocat`: a robot cat on a propeller (`src/RoboCatHero.tsx`) and `src/robocat.css`.
 - `bat`: a caped figure over a gothic city (`src/BatHero.tsx`) and `src/bat.css`.
 - `banana`: bananas working a conveyor belt (`src/BananaHero.tsx`) and `src/banana.css`.
+- `frost`: a fox made of ice crystals under the aurora (`src/FrostHero.tsx`) and `src/frost.css`.
 
 The browser tab icon follows the look: `public/favicon.svg` for Mystic, `public/favicons/<look>.svg` for the rest.
 

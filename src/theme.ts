@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 // data-theme (dark or light). An inline script in index.html sets both before
 // first paint (saved choice, else the default), so these hooks only read them
 // back and keep them in sync.
-export type Style = 'mystic' | 'anime' | 'spider' | 'alien' | 'robocat' | 'bat' | 'banana'
+export type Style = 'mystic' | 'anime' | 'spider' | 'alien' | 'robocat' | 'bat' | 'banana' | 'frost'
 
 /** The looks on offer, in picker order. The first one is the default. */
 export const STYLES: { id: Style; label: string; swatch: [string, string] }[] = [
@@ -15,6 +15,7 @@ export const STYLES: { id: Style; label: string; swatch: [string, string] }[] = 
   { id: 'robocat', label: 'Robo Cat', swatch: ['#27a3e2', '#ffd447'] },
   { id: 'bat', label: 'Bat', swatch: ['#17181c', '#f5c518'] },
   { id: 'banana', label: 'Banana', swatch: ['#ffdb3a', '#2f6fd0'] },
+  { id: 'frost', label: 'Frost', swatch: ['#c4ecfb', '#2a6f98'] },
 ]
 
 const THEME_KEY = 'theme'
@@ -47,6 +48,7 @@ const BAR: Record<Style, { dark: string; light: string }> = {
   robocat: { dark: '#0c2a4d', light: '#bfe8ff' },
   bat: { dark: '#08090c', light: '#d4d7dc' },
   banana: { dark: '#121d3b', light: '#fff7d1' },
+  frost: { dark: '#071722', light: '#dff0f8' },
 }
 
 // Browser tab icon (same rule in index.html).

@@ -1,0 +1,153 @@
+/* Frost theme (data-style="frost"): glacier blue with aurora green and violet.
+   Dark is polar night, light is a clear winter morning. */
+[data-style="frost"] {
+  --terminal-bg: #071722;
+  --fg: #e8f7ff;
+  --muted: #a3c3d5;
+  --border: #2a5570;
+  --tag-bg: #17394c;
+  --tag-fg: #e0f4ff;
+  --accent: #7fe3ff;
+  --link: #8fe6ff;
+  --link-hover: #dcf8ff;
+  --on-accent: #04202b;
+  --ok: #8ff0c4;
+  --surface: #143243;
+  --rune-gold: #7fe3ff;
+  --ink: #04101a;
+  --paper: #0d2534;
+  --tint-a: #0d2534;
+
+  --aurora-1: #4df0b0;
+  --aurora-2: #9a7bff;
+  --peak-far: #16384e;
+  --peak-near: #0f2a3c;
+  --peak-snow: #8fc4dc;
+  --lake: #1d4b63;
+  --crack: #6fb4d0;
+  --ice-0: #f4fcff;
+  --ice-1: #c4ecfb;
+  --ice-2: #8bd0ec;
+  --ice-3: #4fa3cb;
+  --ice-4: #2a6f98;
+  --deep: #06202f;
+  --eyes: #0b3a7a;
+  --snow: #ffffff;
+}
+[data-style="frost"][data-theme="light"] {
+  --terminal-bg: #dff0f8;
+  --fg: #0b2a3b;
+  --muted: #3f5c6b;
+  --border: #a5cbdd;
+  --tag-bg: #e4f3fa;
+  --tag-fg: #0d4259;
+  --accent: #0a5877;
+  --link: #0a5877;
+  --link-hover: #04303f;
+  --on-accent: #ffffff;
+  --ok: #0a5b43;
+  --surface: #eef8fc;
+  --rune-gold: #0a5877;
+  --paper: #fafdff;
+  --tint-a: #fafdff;
+
+  --aurora-1: #8ce8cb;
+  --aurora-2: #c3b3fb;
+  --peak-far: #b3d5e6;
+  --peak-near: #93c0d6;
+  --peak-snow: #ffffff;
+  --lake: #c5e4f1;
+  --crack: #ffffff;
+}
+[data-style="frost"] body::before { background: var(--terminal-bg); }
+
+/* ── Hero motion ── */
+.fr-aurora { transform-origin: 480px 100px; }
+.fr-aurora-2 { opacity: 0.8; }
+.fr-comet { fill: var(--ice-0); opacity: 0; }
+.fr-cracks { fill: none; stroke: var(--crack); stroke-width: 2; opacity: 0.6; }
+.fr-mark { fill: none; stroke: var(--deep); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.fr-tail { transform-origin: 34px -10px; }
+.fr-head { transform-origin: 0 -104px; }
+.fr-eyes { fill: var(--eyes); transform-origin: 0 -139px; }
+.fr-snow { fill: var(--snow); opacity: 0.85; }
+@keyframes fr-aurora { from { transform: translateX(-34px) scaleY(0.9); } to { transform: translateX(34px) scaleY(1.14); } }
+@keyframes fr-comet { 0%, 62% { opacity: 0; transform: translate(820px, 20px); } 64% { opacity: 1; } 78%, 100% { opacity: 0; transform: translate(170px, 206px); } }
+@keyframes fr-tail { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes fr-head { 0%, 40% { transform: none; } 55%, 85% { transform: rotate(7deg); } 100% { transform: none; } }
+@keyframes fr-blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(0.1); } }
+@keyframes fr-float { to { transform: translateY(-14px); } }
+@keyframes fr-snow { from { transform: translate(0, -10px); } to { transform: translate(-26px, 350px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .fr-aurora { animation: fr-aurora 7s ease-in-out infinite alternate; }
+  .fr-aurora-2 { animation-duration: 10s; animation-direction: alternate-reverse; }
+  .fr-comet { animation: fr-comet 7s linear infinite; }
+  .fr-tail { animation: fr-tail 2.2s ease-in-out infinite alternate; }
+  .fr-head { animation: fr-head 6s ease-in-out infinite; }
+  .fr-eyes { animation: fr-blink 4.4s linear infinite; }
+  .fr-block { animation: fr-float 2.6s ease-in-out infinite alternate; }
+  .fr-snow circle { cy: 0; animation: fr-snow 10s linear infinite; }
+}
+
+/* ── Details ── */
+[data-style="frost"] .about-name { font-size: clamp(34px, 7vw, 78px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; text-shadow: none; }
+[data-style="frost"] .about-title { max-width: none; font-size: 14px; color: var(--link); }
+[data-style="frost"] .avatar-3d { border-radius: 0; }
+[data-style="frost"] .avatar-3d::before { display: none; }
+[data-style="frost"] .about-avatar { width: 104px; height: 118px; object-fit: cover; object-position: 50% 10%; border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+[data-style="frost"] .btn { border-radius: 3px; box-shadow: none; }
+[data-style="frost"] .tag { border-radius: 2px; }
+[data-style="frost"] .project-tile { border: 0; border-radius: 4px; background: var(--surface); box-shadow: none; }
+[data-style="frost"] .project-art { border: 0; border-radius: 2px; background: linear-gradient(148deg, transparent 52%, var(--ice-4) 52.3%), linear-gradient(212deg, transparent 58%, var(--ice-3) 58.3%), var(--lake); }
+[data-style="frost"] .project-art-number { display: none; }
+[data-style="frost"] .section-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 0; border: 0; color: var(--fg); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; text-transform: none; }
+[data-style="frost"] .section-heading::before { width: 24px; height: 24px; background: var(--rune-gold); -webkit-mask-image: var(--snow-icon); mask-image: var(--snow-icon); filter: none; }
+
+/* ── Layout: cut ice ──
+   The name stands alone in the sky above a full-width frozen lake. Below it,
+   slabs with chipped corners fit together in three columns, and the skills
+   slab stays in view beside the long experience one. */
+[data-style="frost"] .hero-section { display: flex; flex-direction: column; gap: 0; width: 100vw; min-height: 0; margin: 0 0 22px calc(50% - 50vw); }
+[data-style="frost"] .hero-copy { width: min(100%, 780px); max-width: none; margin: 0 auto; padding: 0 24px; text-align: center; }
+[data-style="frost"] .about-header { flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+[data-style="frost"] .about-bio { max-width: none; }
+[data-style="frost"] .cta-row { justify-content: center; }
+[data-style="frost"] .art-hero { width: 100%; margin: 0; padding: 0; }
+[data-style="frost"] .art-panel {
+  height: max(310px, 33vw);
+  aspect-ratio: auto;
+  -webkit-mask: linear-gradient(transparent, #000 22% 88%, transparent);
+  mask: linear-gradient(transparent, #000 22% 88%, transparent);
+}
+[data-style="frost"] .art-panel > svg:first-child { border: 0; border-radius: 0; box-shadow: none; }
+[data-style="frost"] .section:not(.hero-section) {
+  margin: 0 0 22px;
+  padding: 28px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ice-2) 14%, var(--paper)), var(--paper) 90px);
+  clip-path: polygon(26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%, 0 26px);
+  animation: none;
+}
+[data-style="frost"] .experience-list::before,
+[data-style="frost"] .experience-list::after,
+[data-style="frost"] .experience-item::before { display: none; }
+[data-style="frost"] .experience-item { margin: 0; padding: 0 0 26px; border: 0; }
+[data-style="frost"] .experience-item + .experience-item { padding-top: 26px; border-top: 1px solid var(--border); }
+[data-style="frost"] .experience-item:last-child { padding-bottom: 0; }
+[data-style="frost"] .footer { margin-top: 10px; }
+@media (min-width: 851px) {
+  [data-style="frost"] .portfolio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto auto auto; column-gap: 22px; }
+  [data-style="frost"] .portfolio > * { grid-column: 1 / -1; min-width: 0; }
+  [data-style="frost"] .section-facts { grid-area: 2 / 1; }
+  [data-style="frost"] .section-links { grid-area: 2 / 2 / 3 / 4; }
+  [data-style="frost"] .section-projects { grid-area: 3 / 1 / 4 / 3; }
+  [data-style="frost"] .section-experience { grid-area: 4 / 1 / 5 / 3; }
+  [data-style="frost"] .section-skills { grid-area: 3 / 3 / 5 / 4; position: sticky; top: 78px; align-self: start; }
+  [data-style="frost"] :is(.fact, .skill-group) { display: block; }
+  [data-style="frost"] .fact + .fact { margin-top: 12px; }
+  [data-style="frost"] .skill-group + .skill-group { margin-top: 18px; }
+  [data-style="frost"] .skill-tags { margin-top: 8px; }
+}
+@media (max-width: 540px) {
+  [data-style="frost"] .hero-copy { padding: 0 18px; }
+  [data-style="frost"] .section:not(.hero-section) { padding: 26px 18px; }
+}
