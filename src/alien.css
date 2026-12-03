@@ -84,7 +84,7 @@
 .al-creatures path + path { opacity: 0; }
 .al-flash { fill: #f4ffe8; opacity: 0; }
 .al-wave { fill: none; stroke: var(--glow); stroke-width: 10; opacity: 0; }
-[data-style="alien"] .art-panel svg { border-color: var(--accent); border-radius: 18px; box-shadow: 0 0 34px -4px color-mix(in srgb, var(--glow) 60%, transparent); }
+[data-style="alien"] .art-panel > svg:first-child { border-color: var(--accent); border-radius: 18px; box-shadow: 0 0 34px -4px color-mix(in srgb, var(--glow) 60%, transparent); }
 
 /* Each creature shows for a quarter of the 10s loop; the flash hides the swap. */
 @keyframes al-creature {
@@ -142,3 +142,35 @@
 [data-style="alien"] .project-tile { border: 2px solid var(--border); border-radius: 14px 4px; background: var(--surface); box-shadow: none; }
 [data-style="alien"] .project-tile:hover { border-color: var(--accent); box-shadow: 0 0 24px -4px color-mix(in srgb, var(--glow) 60%, transparent); }
 [data-style="alien"] .project-art { border-radius: 10px 3px; background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--glow) 32%, transparent), transparent 65%), var(--terminal-bg); }
+
+/* ── Layout: a control panel ──
+   The device and introduction are a side panel that stays in view while the
+   readouts scroll past. On small screens the device comes first. */
+[data-style="alien"] .art-hero { order: -1; }
+[data-style="alien"] .hero-section { display: flex; flex-direction: column; align-items: stretch; gap: 22px; min-height: 0; }
+[data-style="alien"] .art-hero { width: min(100%, 420px); margin: 0 auto; padding: 0; }
+[data-style="alien"] .skills-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+[data-style="alien"] .skill-group { display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px 3px; background: var(--surface); }
+[data-style="alien"] .skill-tags { margin-top: 8px; }
+[data-style="alien"] .facts-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+[data-style="alien"] .fact { display: block; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px 3px; background: var(--surface); }
+[data-style="alien"] .fact + .fact { margin-top: 0; }
+@media (min-width: 851px) {
+  [data-style="alien"] .portfolio { display: grid; grid-template-columns: 320px minmax(0, 1fr); grid-template-rows: repeat(5, auto); column-gap: 36px; max-width: 1200px; padding-top: 92px; }
+  [data-style="alien"] .portfolio > .section { grid-column: 2; }
+  [data-style="alien"] .portfolio > .hero-section { grid-column: 1; grid-row: 1 / span 5; align-self: start; }
+  [data-style="alien"] .portfolio > .footer { grid-column: 1 / -1; }
+  [data-style="alien"] .art-panel { height: 250px; }
+  [data-style="alien"] .art-sfx { font-size: 26px; left: -6px; bottom: 10px; }
+  [data-style="alien"] .hero-copy { padding: 18px; }
+  [data-style="alien"] .about-header { gap: 18px; margin-bottom: 14px; }
+  [data-style="alien"] .about-avatar { width: 72px; height: 90px; }
+  [data-style="alien"] .about-name { font-size: 24px; }
+  [data-style="alien"] .about-bio { font-size: 12.5px; line-height: 1.75; }
+  [data-style="alien"] .btn { padding: 0 14px; flex: 1 1 auto; justify-content: center; }
+  [data-style="alien"] .projects-grid { gap: 14px; }
+}
+/* Only where the whole side panel fits on screen. */
+@media (min-width: 851px) and (min-height: 800px) {
+  [data-style="alien"] .portfolio > .hero-section { position: sticky; top: 24px; }
+}

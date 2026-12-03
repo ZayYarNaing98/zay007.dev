@@ -88,13 +88,13 @@
 .sh-windows { fill: var(--window); }
 .sh-windows-far { fill: var(--window); opacity: 0.4; }
 .sh-web { fill: none; stroke: var(--web); stroke-width: 1.8; opacity: 0.85; }
-.sh-swing { transform-origin: 240px -160px; transform: rotate(8deg); }
+.sh-swing { --reach: 16deg; transform-origin: 240px -160px; transform: rotate(8deg); }
 .sh-trail { fill: none; stroke: var(--web); stroke-width: 3; opacity: 0.6; }
-[data-style="spider"] .art-panel svg { box-shadow: 10px 10px 0 var(--sleeve); }
+[data-style="spider"] .art-panel > svg:first-child { box-shadow: 10px 10px 0 var(--sleeve); }
 
 /* One swing each way per loop. The hero turns round at each end, and the
    skyline moves against the swing, nearer buildings further. */
-@keyframes sh-swing { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-16deg); } }
+@keyframes sh-swing { 0%, 100% { transform: rotate(var(--reach)); } 50% { transform: rotate(calc(var(--reach) * -1)); } }
 @keyframes sh-turn { 0% { transform: scaleX(-1); } 50%, 100% { transform: scaleX(1); } }
 @keyframes sh-trail { 0%, 12%, 38%, 62%, 88%, 100% { opacity: 0; } 25%, 75% { opacity: 0.8; } }
 @keyframes sh-pan { 0%, 100% { transform: translateX(calc(var(--pan) * -1)); } 50% { transform: translateX(var(--pan)); } }
@@ -142,4 +142,34 @@
 [data-style="spider"] .project-art { border: 2px solid var(--ink); border-radius: 2px; background: radial-gradient(circle, var(--tone) 2px, transparent 2.4px) 0 0 / 10px 10px, var(--terminal-bg); }
 :root {
   --web-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M0-10Q4-6 8.7-5 7 0 8.7 5 4 6 0 10-4 6-8.7 5-7 0-8.7-5-4-6 0-10ZM0-5Q2-3 4.3-2.5 3.5 0 4.3 2.5 2 3 0 5-2 3-4.3 2.5-3.5 0-4.3-2.5-2-3 0-5Z'/%3E%3C/svg%3E");
+}
+
+/* ── Layout: a comic book ──
+   A wide cover with the introduction as a caption box over its edge, then
+   pages of panels: jobs side by side, skills in a grid. */
+[data-style="spider"] .hero-section { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; }
+[data-style="spider"] .art-hero { order: -1; width: 100%; max-width: none; margin: 0; padding: 0; }
+[data-style="spider"] .hero-copy { z-index: 2; width: calc(100% - 20px); margin: -34px 0 0 14px; }
+[data-style="spider"] .art-sfx { top: 20px; bottom: auto; left: auto; right: 12px; transform-origin: 100% 0; transform: translateZ(40px) rotate(5deg); }
+.sh-corner { position: absolute; top: 4px; left: 4px; width: min(190px, 38%); }
+[data-style="spider"] .experience-list::before,
+[data-style="spider"] .experience-list::after { display: none; }
+[data-style="spider"] .experience-item { padding: 14px 16px 16px; border: 3px solid var(--ink); border-top: 6px solid var(--accent); background: var(--surface); }
+[data-style="spider"] .experience-item::before { display: none; }
+[data-style="spider"] .experience-list { display: grid; gap: 18px; }
+[data-style="spider"] .experience-header { flex-direction: column; gap: 2px; }
+[data-style="spider"] .section-heading-ruled { border-bottom: 0; }
+@media (min-width: 851px) {
+  [data-style="spider"] .portfolio { display: grid; grid-template-columns: 1fr 1.3fr; column-gap: 34px; }
+  [data-style="spider"] .portfolio > * { grid-column: 1 / -1; }
+  [data-style="spider"] .portfolio > :is(.section-facts, .section-links) { grid-column: auto; }
+  [data-style="spider"] .section-facts .fact { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; }
+  [data-style="spider"] .art-panel { height: auto; aspect-ratio: 960 / 440; }
+  [data-style="spider"] .hero-copy { width: 620px; margin: -96px 0 0 34px; }
+  [data-style="spider"] .projects-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+  [data-style="spider"] .experience-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-style="spider"] .skills-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  [data-style="spider"] .skill-group { display: block; }
+  [data-style="spider"] .skill-tags { margin-top: 8px; }
+  [data-style="spider"] .sh-swing { --reach: 27deg; }
 }

@@ -1,0 +1,173 @@
+/* Robo Cat theme (data-style="robocat"): a friendly, rounded future. Light is a
+   sunny sky, dark is a moonlit one. */
+[data-style="robocat"] {
+  --terminal-bg: #0f2f57;
+  --fg: #f2f9ff;
+  --muted: #b4cfec;
+  --border: #2f5d92;
+  --tag-bg: #1d4a80;
+  --tag-fg: #e6f4ff;
+  --accent: #ffd447;
+  --link: #8fdcff;
+  --link-hover: #e2f6ff;
+  --on-accent: #2b2000;
+  --ok: #7ff0c0;
+  --surface: #1a4475;
+  --rune-gold: #ffd447;
+  --ink: #061a33;
+  --paper: #153b69;
+
+  --sky-1: #123d78;
+  --sky-2: #4b8fd0;
+  --cloud: #bcd9f2;
+  --hill: #2f8a62;
+  --cat: #27a3e2;
+  --cream: #fff6e0;
+  --ear: #ff9bb3;
+  --screen: #0c2038;
+  --led: #8dfff0;
+  --collar: #ff5a4f;
+  --hatch: #ffd447;
+  --bolt: #ffd447;
+  --bubble: #ffffff;
+  --door: #ff7fae;
+  --door-frame: #d94f85;
+  --tint-a: #1d4a80;
+  --tint-b: #5a3564;
+  --tint-c: #1d5a5e;
+}
+[data-style="robocat"][data-theme="light"] {
+  --terminal-bg: #dff3ff;
+  --fg: #12304f;
+  --muted: #47637f;
+  --border: #b7d9ef;
+  --tag-bg: #ffffff;
+  --tag-fg: #12466f;
+  --accent: #0a6aa8;
+  --link: #0a629c;
+  --link-hover: #05385c;
+  --on-accent: #ffffff;
+  --ok: #0b7050;
+  --surface: #f3fbff;
+  --rune-gold: #e03a30;
+  --ink: #12304f;
+  --paper: #ffffff;
+
+  --sky-1: #58bdf2;
+  --sky-2: #d9f4ff;
+  --cloud: #ffffff;
+  --hill: #7fd36a;
+  --tint-a: #e3f5ff;
+  --tint-b: #ffeaf2;
+  --tint-c: #fff6d8;
+}
+
+[data-style="robocat"] body::before {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.1) 0 70px, transparent 71px),
+    radial-gradient(circle at 90% 34%, rgba(255, 255, 255, 0.07) 0 120px, transparent 121px),
+    radial-gradient(circle at 20% 88%, rgba(255, 255, 255, 0.06) 0 160px, transparent 161px),
+    linear-gradient(180deg, #0c2a4d, #1d5c9a);
+}
+[data-style="robocat"][data-theme="light"] body::before {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.6) 0 70px, transparent 71px),
+    radial-gradient(circle at 90% 34%, rgba(255, 255, 255, 0.5) 0 120px, transparent 121px),
+    radial-gradient(circle at 20% 88%, rgba(255, 255, 255, 0.5) 0 160px, transparent 161px),
+    linear-gradient(180deg, #bfe8ff, #eefaff);
+}
+
+/* ── Hero motion ── */
+.rc-hatch, .rc-propeller, .rc-eyes { transform-box: fill-box; transform-origin: 50% 50%; }
+.rc-door { transform-origin: 322px 0; transform: scaleX(0.25) skewY(-8deg); }
+.rc-gadget { transform: translate(var(--x), var(--y)); }
+@keyframes rc-float { to { transform: translateY(-16px) rotate(2deg); } }
+@keyframes rc-propeller { 50% { transform: scaleX(0.12); } }
+@keyframes rc-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes rc-door { 0%, 12%, 88%, 100% { transform: none; } 30%, 70% { transform: scaleX(0.25) skewY(-8deg); } }
+@keyframes rc-gadget {
+  0% { transform: scale(0); opacity: 0; }
+  6% { opacity: 1; }
+  24% { transform: translate(calc(var(--x) * 1.06), calc(var(--y) * 1.06)) scale(1.1) rotate(12deg); }
+  30%, 78% { transform: translate(var(--x), var(--y)) scale(1); opacity: 1; }
+  90%, 100% { transform: translate(var(--x), calc(var(--y) - 20px)) scale(0.4); opacity: 0; }
+}
+@keyframes rc-drift { to { transform: translateX(24px); } }
+@keyframes rc-pop { 0% { scale: 0.7; } 12% { scale: 1.2; } 24%, 100% { scale: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rc-float { animation: rc-float 1.8s ease-in-out infinite alternate; transform-origin: 180px 230px; }
+  .rc-propeller { animation: rc-propeller 0.22s linear infinite; }
+  .rc-eyes { animation: rc-blink 4s infinite; }
+  .rc-door { animation: rc-door 7s ease-in-out infinite; }
+  .rc-gadget { animation: rc-gadget 6s ease-out infinite both; }
+  .rc-cloud { animation: rc-drift 9s ease-in-out infinite alternate; }
+  .robocat-hero .art-sfx { animation: rc-pop 1.5s ease-out infinite; }
+}
+
+/* ── Rounded cards ── */
+[data-style="robocat"] .section:not(.hero-section),
+[data-style="robocat"] .hero-copy {
+  border: 4px solid var(--ink);
+  border-radius: 30px;
+  background: var(--paper);
+}
+[data-style="robocat"] .section-facts { background: var(--tint-c) !important; }
+[data-style="robocat"] .section-links { background: var(--tint-b) !important; }
+[data-style="robocat"] .section-skills { background: var(--tint-a) !important; }
+[data-style="robocat"] .section-heading {
+  width: fit-content;
+  margin: -44px auto 20px;
+  padding: 7px 22px;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+[data-style="robocat"] .section-heading::before { width: 18px; height: 18px; background: currentColor; -webkit-mask-image: var(--cat-icon); mask-image: var(--cat-icon); filter: none; animation: none; }
+[data-style="robocat"] .about-name { font-weight: 900; letter-spacing: -1px; text-shadow: none; }
+[data-style="robocat"] .about-avatar { width: 104px; height: 104px; border: 4px solid var(--ink); border-radius: 50%; object-position: 50% 20%; box-shadow: none; }
+[data-style="robocat"] .avatar-3d { border-radius: 50%; }
+[data-style="robocat"] .avatar-3d::before { border: 4px solid var(--ink); background: var(--collar); box-shadow: none; transform: translate3d(5px, 6px, -20px); }
+[data-style="robocat"] .btn { border: 3px solid var(--ink); border-radius: 999px; --btn-depth: var(--ink); }
+[data-style="robocat"] .tag { border-radius: 999px; padding: 3px 12px; }
+[data-style="robocat"] .project-tile { border: 3px solid var(--ink); border-radius: 22px; background: var(--surface); box-shadow: 0 6px 0 var(--ink); }
+[data-style="robocat"] .project-tile:hover { border-color: var(--ink); box-shadow: 0 9px 0 var(--ink); }
+[data-style="robocat"] .project-art { border: 0; border-radius: 14px; background: radial-gradient(circle at 50% 120%, var(--hill) 0 46%, transparent 47%), linear-gradient(var(--sky-1), var(--sky-2)); }
+[data-style="robocat"] .project-art-number { color: #ffffff; }
+[data-style="robocat"] .footer { border-top: 0; }
+
+/* ── Layout: round and centred ──
+   The picture is a porthole with the introduction under it. Jobs are speech
+   bubbles on alternate sides. */
+[data-style="robocat"] .hero-section { display: flex; flex-direction: column; align-items: center; gap: 0; min-height: 0; }
+[data-style="robocat"] .art-hero { order: -1; width: min(100%, 420px); margin: 0 auto; padding: 0; }
+[data-style="robocat"] .art-panel { height: auto; aspect-ratio: 1; }
+[data-style="robocat"] .art-panel > svg:first-child { border: 6px solid var(--ink); border-radius: 50%; box-shadow: 0 0 0 10px var(--paper), 0 0 0 14px var(--ink); }
+[data-style="robocat"] .art-sfx { left: 2%; bottom: 8%; }
+[data-style="robocat"] .hero-copy { max-width: 680px; margin-top: -8px; padding-top: 34px; text-align: center; }
+[data-style="robocat"] .about-header { flex-direction: column; gap: 14px; }
+[data-style="robocat"] .about-title { max-width: none; }
+[data-style="robocat"] .about-bio { max-width: none; }
+[data-style="robocat"] .cta-row { justify-content: center; }
+[data-style="robocat"] .section-heading-ruled { border-bottom: 4px solid var(--ink); }
+[data-style="robocat"] .experience-list { display: grid; gap: 26px; }
+[data-style="robocat"] .experience-list::before,
+[data-style="robocat"] .experience-list::after { display: none; }
+[data-style="robocat"] .experience-item { padding: 18px 20px; border: 3px solid var(--ink); border-radius: 26px 26px 26px 4px; background: var(--tint-a); }
+[data-style="robocat"] .experience-item:nth-child(even) { border-radius: 26px 26px 4px; background: var(--tint-b); }
+[data-style="robocat"] .experience-item::before { display: none; }
+@media (min-width: 851px) {
+  [data-style="robocat"] .portfolio { display: grid; grid-template-columns: 1fr 1.2fr; column-gap: 30px; }
+  [data-style="robocat"] .portfolio > * { grid-column: 1 / -1; }
+  [data-style="robocat"] .portfolio > :is(.section-facts, .section-links) { grid-column: auto; }
+  [data-style="robocat"] .section-facts .fact { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; text-align: center; }
+  [data-style="robocat"] .experience-item { width: 82%; }
+  [data-style="robocat"] .experience-item:nth-child(even) { margin-left: auto; }
+  [data-style="robocat"] .skills-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 30px; }
+  [data-style="robocat"] .skill-group { display: block; text-align: center; }
+  [data-style="robocat"] .skill-tags { justify-content: center; margin-top: 8px; }
+}

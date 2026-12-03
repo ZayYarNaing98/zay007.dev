@@ -1,16 +1,21 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import './themes.css'
 import './anime.css'
 import './spider.css'
 import './alien.css'
+import './robocat.css'
+import './bat.css'
 import AlienHero from './AlienHero'
 import AnimeHero from './AnimeHero'
+import BatHero from './BatHero'
 import Petals from './Petals'
+import RoboCatHero from './RoboCatHero'
 import Scene3D from './Scene3D'
 import SpellCircle from './SpellCircle'
 import SpiderHero, { SpiderBackground } from './SpiderHero'
 import TerminalBg from './TerminalBg'
+import ThemeMenu from './ThemeMenu'
 import ViewCount from './ViewCount'
 import { data } from './data'
 import { STYLES, useDarkTheme, useStyle, type Style } from './theme'
@@ -21,6 +26,10 @@ const HIGHLIGHTS_SHOWN = 4
 
 // Largest angle (degrees) a [data-tilt] element leans towards the pointer.
 const TILT_MAX = 10
+
+// How long the loading screen covers a theme switch, in ms. Its fade-out in
+// themes.css (theme-loader) lasts as long.
+const LOADING_MS = 1000
 
 const iconMap: Record<string, () => React.ReactElement> = {
   GitHub: GitHubIcon,
@@ -130,6 +139,9 @@ function background(style: Style, dark: boolean) {
           ))}
         </div>
       )
+    case 'robocat':
+    case 'bat':
+      return null // the sky in their CSS is enough
     default:
       return (
         <>
@@ -148,6 +160,10 @@ function hero(style: Style, dark: boolean) {
       return <SpiderHero />
     case 'alien':
       return <AlienHero />
+    case 'robocat':
+      return <RoboCatHero />
+    case 'bat':
+      return <BatHero />
     default:
       return <SpellCircle dark={dark} />
   }
@@ -162,7 +178,20 @@ export default function App() {
   const [dark, toggleTheme] = useDarkTheme()
   const [style, chooseStyle] = useStyle()
   const anime = style === 'anime'
+  const [loading, setLoading] = useState(false)
+  const loadingTimer = useRef(0)
   const timelineRef = useRef<HTMLOListElement>(null)
+
+  // Themes differ in layout, so a switch starts again from the top, with a
+  // short loading screen in the new theme's colours over the change.
+  const switchStyle = (next: Style) => {
+    if (next === style) return
+    chooseStyle(next)
+    window.scrollTo(0, 0)
+    setLoading(true)
+    window.clearTimeout(loadingTimer.current)
+    loadingTimer.current = window.setTimeout(() => setLoading(false), LOADING_MS)
+  }
 
   // Experience thread: fill the timeline down to the reader's position (60%
   // of the viewport) and light each dot as the thread passes it. Sets CSS
@@ -256,16 +285,7 @@ export default function App() {
     <>
       {background(style, dark)}
       <div className="theme-controls">
-        <select
-          className="style-picker"
-          aria-label="Theme"
-          value={style}
-          onChange={(e) => chooseStyle(e.target.value as Style)}
-        >
-          {STYLES.map((s) => (
-            <option key={s.id} value={s.id}>{s.label}</option>
-          ))}
-        </select>
+        <ThemeMenu style={style} onChoose={switchStyle} />
         <button
           className="theme-toggle"
           onClick={toggleTheme}
@@ -273,6 +293,14 @@ export default function App() {
         >
           {dark ? <SunIcon /> : <MoonIcon />}
         </button>
+      </div>
+      <div role="status">
+        {loading && (
+          <div className="theme-loader" key={style}>
+            <span className="theme-loader-icon" aria-hidden="true" />
+            Loading {STYLES.find((s) => s.id === style)?.label}…
+          </div>
+        )}
       </div>
       <main className="portfolio">
         {/* About */}
@@ -309,7 +337,7 @@ export default function App() {
         </section>
 
         {/* Quick facts */}
-        <section className="section section-compact" aria-labelledby="facts-heading">
+        <section className="section section-compact section-facts" aria-labelledby="facts-heading">
           <h2 className="section-heading" id="facts-heading">Quick facts{anime && <HeadingJp>概要</HeadingJp>}</h2>
           <dl className="facts-list">
             {data.quickFacts.map((f) => (
@@ -322,7 +350,7 @@ export default function App() {
         </section>
 
         {/* Links */}
-        <section className="section section-compact" aria-labelledby="links-heading">
+        <section className="section section-compact section-links" aria-labelledby="links-heading">
           <h2 className="section-heading" id="links-heading">Links{anime && <HeadingJp>リンク</HeadingJp>}</h2>
           <ul className="links-list">
             {data.links.map((link) => {
@@ -347,7 +375,7 @@ export default function App() {
         </section>
 
         {/* Built by me */}
-        <section className="section section-compact" aria-labelledby="projects-heading">
+        <section className="section section-compact section-projects" aria-labelledby="projects-heading">
           <h2 className="section-heading" id="projects-heading">Built by me{anime && <HeadingJp>作品</HeadingJp>}</h2>
           <ul className="projects-grid">
             {data.projects.map((p, index) => (
@@ -378,7 +406,7 @@ export default function App() {
         </section>
 
         {/* Experience */}
-        <section className="section" aria-labelledby="experience-heading">
+        <section className="section section-experience" aria-labelledby="experience-heading">
           <h2 className="section-heading section-heading-ruled" id="experience-heading">Experience{anime && <HeadingJp>経歴</HeadingJp>}</h2>
           <ol className="experience-list" ref={timelineRef}>
             {data.experience.map((job) => {
@@ -428,7 +456,7 @@ export default function App() {
         </section>
 
         {/* Skills */}
-        <section className="section" aria-labelledby="skills-heading">
+        <section className="section section-skills" aria-labelledby="skills-heading">
           <h2 className="section-heading section-heading-ruled" id="skills-heading">Skills{anime && <HeadingJp>技術</HeadingJp>}</h2>
           <dl className="skills-list">
             {data.skills.map((group) => (

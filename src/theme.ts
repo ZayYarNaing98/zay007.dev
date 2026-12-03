@@ -4,14 +4,16 @@ import { useSyncExternalStore } from 'react'
 // data-theme (dark or light). An inline script in index.html sets both before
 // first paint (saved choice, else the default), so these hooks only read them
 // back and keep them in sync.
-export type Style = 'mystic' | 'anime' | 'spider' | 'alien'
+export type Style = 'mystic' | 'anime' | 'spider' | 'alien' | 'robocat' | 'bat'
 
 /** The looks on offer, in picker order. The first one is the default. */
-export const STYLES: { id: Style; label: string }[] = [
-  { id: 'mystic', label: 'Mystic' },
-  { id: 'anime', label: 'Anime' },
-  { id: 'spider', label: 'Spider' },
-  { id: 'alien', label: 'Alien' },
+export const STYLES: { id: Style; label: string; swatch: [string, string] }[] = [
+  { id: 'mystic', label: 'Mystic', swatch: ['#7c3aed', '#fbbf24'] },
+  { id: 'anime', label: 'Anime', swatch: ['#ff8fb8', '#4b2a78'] },
+  { id: 'spider', label: 'Spider', swatch: ['#e8323c', '#2f5fd6'] },
+  { id: 'alien', label: 'Alien', swatch: ['#7dff3a', '#161c18'] },
+  { id: 'robocat', label: 'Robo Cat', swatch: ['#27a3e2', '#ffd447'] },
+  { id: 'bat', label: 'Bat', swatch: ['#17181c', '#f5c518'] },
 ]
 
 const THEME_KEY = 'theme'
@@ -41,6 +43,8 @@ const BAR: Record<Style, { dark: string; light: string }> = {
   anime: { dark: '#10132e', light: '#8fd0f5' },
   spider: { dark: '#0a1130', light: '#b9d6ff' },
   alien: { dark: '#050b07', light: '#e9f7e6' },
+  robocat: { dark: '#0c2a4d', light: '#bfe8ff' },
+  bat: { dark: '#08090c', light: '#d4d7dc' },
 }
 
 const isDark = () => root().getAttribute('data-theme') !== 'light'

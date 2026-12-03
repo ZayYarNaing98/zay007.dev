@@ -221,3 +221,18 @@
 @media (max-width: 540px) {
   .anime-hero .art-sfx { font-size: 30px; left: 2px; }
 }
+
+/* ── Layout: a manga spread ──
+   The picture opens the page on the left, and panels of uneven width share rows. */
+@media (min-width: 851px) {
+  [data-style="anime"] .portfolio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 30px; }
+  [data-style="anime"] .portfolio > * { grid-column: 1 / -1; }
+  [data-style="anime"] .hero-section { grid-template-columns: 1fr 1.1fr; }
+  [data-style="anime"] .hero-copy { order: 2; }
+  [data-style="anime"] .portfolio > .section-facts { grid-column: span 5; }
+  [data-style="anime"] .portfolio > .section-links { grid-column: span 7; }
+  [data-style="anime"] .portfolio > .section-experience { grid-column: span 8; }
+  [data-style="anime"] .portfolio > .section-skills { grid-column: span 4; }
+  [data-style="anime"] .section-facts .fact { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; }
+  [data-style="anime"] .skill-group { grid-template-columns: 1fr; gap: 6px; margin-bottom: 8px; }
+}

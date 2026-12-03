@@ -3,8 +3,8 @@
 // src/spider.css, so dark (night) and light (day) share the drawing.
 
 // Skyline: x, width and height of each building, far row then near row.
-const FAR = [[-60, 50, 215], [-6, 52, 190], [50, 40, 240], [94, 56, 170], [154, 38, 220], [196, 60, 150], [262, 44, 205], [310, 54, 255], [368, 42, 185], [414, 72, 225], [490, 50, 175]]
-const NEAR = [[-66, 60, 78], [-6, 78, 118], [78, 58, 84], [142, 84, 60], [232, 66, 92], [304, 76, 66], [386, 100, 132], [486, 60, 88]]
+const FAR = [[-300, 60, 180], [-236, 44, 235], [-188, 70, 160], [-114, 50, 200], [-60, 50, 215], [-6, 52, 190], [50, 40, 240], [94, 56, 170], [154, 38, 220], [196, 60, 150], [262, 44, 205], [310, 54, 255], [368, 42, 185], [414, 72, 225], [490, 50, 175], [544, 46, 240], [594, 64, 165], [662, 44, 215], [710, 60, 185]]
+const NEAR = [[-300, 90, 110], [-206, 64, 70], [-138, 70, 124], [-66, 60, 78], [-6, 78, 118], [78, 58, 84], [142, 84, 60], [232, 66, 92], [304, 76, 66], [386, 100, 132], [486, 60, 88], [550, 84, 120], [638, 60, 72], [702, 70, 108]]
 
 // Arms and legs as thick lines, back to front; `end` is the glove or boot.
 const LIMBS = [
@@ -70,7 +70,8 @@ export default function SpiderHero() {
   return (
     <div className="spider-hero art-hero" aria-hidden="true">
       <div className="art-panel" data-tilt>
-        <svg viewBox="0 0 480 460" preserveAspectRatio="xMidYMid slice">
+        {/* Twice as wide as the action: phones crop it to the middle. */}
+        <svg viewBox="-240 0 960 460" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="sh-sky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="var(--sky-1)" />
@@ -80,8 +81,8 @@ export default function SpiderHero() {
               <circle cx="5" cy="5" r="2.2" fill="var(--sky-dots)" />
             </pattern>
           </defs>
-          <rect width="480" height="460" fill="url(#sh-sky)" />
-          <path fill="url(#sh-dots)" d="M0 460V210Q240 300 480 120V460Z" />
+          <rect x="-240" width="960" height="460" fill="url(#sh-sky)" />
+          <path fill="url(#sh-dots)" d="M-240 460V150Q240 340 720 60V460Z" />
           <circle cx="330" cy="130" r="86" fill="var(--orb)" stroke="var(--ink)" strokeWidth="3" />
 
           <g className="sh-city-far">
@@ -114,8 +115,6 @@ export default function SpiderHero() {
 
           </g>
 
-          <path className="sh-web" d={HERO_WEB} />
-
           {/* The swing turns around a point above the panel. The hero is drawn
               with the gripping hand at 0,0 and flips at the end of each swing. */}
           <g className="sh-swing">
@@ -145,6 +144,7 @@ export default function SpiderHero() {
             </g>
           </g>
         </svg>
+        <svg className="sh-corner" viewBox="0 0 190 190"><path className="sh-web" d={HERO_WEB} /></svg>
         <span className="art-sfx">WHOOSH!</span>
       </div>
     </div>
