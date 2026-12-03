@@ -996,9 +996,8 @@ html { overflow-x: clip; }
   .about-title { font-size: 10px; }
   .about-bio { font-size: 12px; }
   .btn { font-size: 11px; padding: 0 13px; }
-  /* Phones: no spell circle; the hero is just the text. */
   .hero-section { min-height: 0; }
-  .spell-circle { display: none; }
+  .spell-circle { width: 100%; height: min(84vw, 340px); }
   .projects-grid { grid-template-columns: 1fr; gap: 20px; }
   .project-art { height: 150px; }
   .project-tile { padding: 16px; }

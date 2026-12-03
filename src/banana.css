@@ -1,0 +1,182 @@
+/* Banana theme (data-style="banana"): a bright, silly factory in yellow and
+   blue. Dark is the night shift. */
+[data-style="banana"] {
+  --terminal-bg: #121d3b;
+  --fg: #fffbe8;
+  --muted: #b9c3e0;
+  --border: #40568f;
+  --tag-bg: #263a70;
+  --tag-fg: #fffbe8;
+  --accent: #ffdb3a;
+  --link: #ffe063;
+  --link-hover: #fff6cc;
+  --on-accent: #1c2030;
+  --ok: #86efc0;
+  --surface: #1f3062;
+  --rune-gold: #ffdb3a;
+  --ink: #070d20;
+  --paper: #172449;
+  --tint-a: #172449;
+  --tint-b: #1f3062;
+  --tint-c: #0f1833;
+
+  --wall: #24386f;
+  --tile: #2d4481;
+  --banana: #ffdb3a;
+  --banana-shade: #e8ae1c;
+  --tip: #7a4a1c;
+  --hat: #ff8a3c;
+  --shoe: #3a7bd5;
+  --mouth: #e8453c;
+  --machine: #4a7fd6;
+  --pipe: #a9b8d8;
+  --smoke: #d5def2;
+  --crate: #d99a52;
+  --crate-mark: #ffffff;
+  --belt: #39415a;
+  --floor: #172449;
+}
+[data-style="banana"][data-theme="light"] {
+  --terminal-bg: #fff7d1;
+  --fg: #1b2547;
+  --muted: #514d33;
+  --border: #c9b458;
+  --tag-bg: #ffffff;
+  --tag-fg: #1b3a78;
+  --accent: #164a9c;
+  --link: #164a9c;
+  --link-hover: #0a2756;
+  --on-accent: #ffffff;
+  --ok: #07583a;
+  --surface: #fffdf2;
+  --rune-gold: #164a9c;
+  --ink: #1b2547;
+  --paper: #fff7d1;
+  --tint-a: #fff7d1;
+  --tint-b: #ffe257;
+  --tint-c: #d9eaff;
+
+  --wall: #bfe0ff;
+  --tile: #a7d1f7;
+  --machine: #5b95ea;
+  --pipe: #dfe7f5;
+  --smoke: #ffffff;
+  --belt: #56607c;
+  --floor: #fff7d1;
+}
+[data-style="banana"] body::before { background: var(--tint-a); }
+
+/* ── Hero motion ── */
+.bn-tiles { fill: none; stroke: var(--tile); stroke-width: 3; }
+.bn-label { fill: #ffffff; font-size: 24px; font-weight: 900; text-anchor: middle; letter-spacing: 1px; }
+.bn-limb { fill: none; stroke: var(--ink); stroke-width: 8; }
+.bn-tool { fill: #ffffff; stroke-width: 3; }
+.bn-shade { fill: none; stroke: var(--banana-shade); stroke-width: 6; }
+.bn-jump { transform-origin: 8px 98px; }
+.bn-needle { transform-origin: 90px 236px; }
+.bn-smoke circle { transform-box: fill-box; transform-origin: center; }
+@keyframes bn-jump {
+  0%, 100% { transform: scale(1.07, 0.92); }
+  18% { transform: translateY(-8px) scale(0.96, 1.05); }
+  50% { transform: translateY(-40px) rotate(-5deg); }
+  82% { transform: translateY(-8px) scale(0.96, 1.05); }
+}
+@keyframes bn-belt { to { transform: translateX(150px); } }
+@keyframes bn-spin { to { transform: rotate(360deg); } }
+@keyframes bn-needle { from { transform: rotate(-70deg); } to { transform: rotate(70deg); } }
+@keyframes bn-look { 0%, 40% { transform: translateX(-3px); } 50%, 90% { transform: translateX(3px); } 100% { transform: translateX(-3px); } }
+@keyframes bn-smoke { from { transform: none; opacity: 0.9; } to { transform: translate(22px, -90px) scale(2); opacity: 0; } }
+@keyframes bn-shout { 0%, 60%, 100% { scale: 1; } 70%, 90% { scale: 1.12; } 80% { scale: 1.02; } }
+@media (prefers-reduced-motion: no-preference) {
+  .bn-jump { animation: bn-jump 1.35s ease-in-out infinite; }
+  .bn-belt { animation: bn-belt 2.7s linear infinite; }
+  .bn-roller { animation: bn-spin 1.35s linear infinite; }
+  .bn-needle { animation: bn-needle 1.1s ease-in-out infinite alternate; }
+  .bn-look { animation: bn-look 3.6s ease-in-out infinite; }
+  .bn-smoke circle { animation: bn-smoke 2.6s ease-out infinite; }
+  .bn-smoke circle + circle { animation-delay: -1.3s; }
+  .banana-hero .art-sfx { animation: bn-shout 2.7s ease-in-out infinite; }
+}
+
+/* ── Details ── */
+[data-style="banana"] .about-name { font-size: clamp(30px, 5vw, 54px); line-height: 1.05; font-weight: 900; letter-spacing: -1.5px; text-shadow: none; }
+[data-style="banana"] .about-title { max-width: none; font-size: 13px; }
+[data-style="banana"] .about-avatar { border: 4px solid var(--ink); border-radius: 26px; box-shadow: none; }
+[data-style="banana"] .avatar-3d { border-radius: 26px; }
+[data-style="banana"] .avatar-3d::before { border: 4px solid var(--ink); background: var(--banana); box-shadow: none; }
+[data-style="banana"] .btn { border: 3px solid var(--ink); border-radius: 14px; --btn-depth: var(--ink); }
+[data-style="banana"] .tag { padding: 4px 12px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 600; }
+[data-style="banana"] .section-heading { color: var(--fg); font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: -0.5px; text-transform: none; margin: 0 0 22px; padding: 0; border: 0; }
+[data-style="banana"] .section-heading::before { width: 34px; height: 34px; background: var(--rune-gold); -webkit-mask-image: var(--banana-icon); mask-image: var(--banana-icon); filter: none; }
+[data-style="banana"] .project-tile { border: 4px solid var(--ink); border-radius: 20px; background: var(--surface); box-shadow: 0 7px 0 var(--ink); }
+[data-style="banana"] .project-tile:hover { border-color: var(--ink); box-shadow: 0 10px 0 var(--ink); }
+[data-style="banana"] .project-art { border: 0; border-radius: 12px; background: repeating-linear-gradient(45deg, transparent 0 16px, color-mix(in srgb, var(--banana) 26%, transparent) 16px 32px), var(--terminal-bg); }
+[data-style="banana"] .footer { margin-top: 0; border-top: 0; padding-top: 34px; }
+
+/* ── Layout: the assembly line ──
+   Sections are full-width bands with a scalloped top edge. The factory runs
+   across the whole page under the introduction, and jobs are numbered steps. */
+[data-style="banana"] .portfolio { --side: max(36px, calc(50vw - 484px)); padding-bottom: 60px; }
+[data-style="banana"] .section { width: 100vw; margin: 0 0 0 calc(50% - 50vw); }
+[data-style="banana"] .section:not(.hero-section) { position: relative; padding: 46px var(--side) 62px; background: var(--band); animation: none; }
+[data-style="banana"] .section:not(.hero-section)::before {
+  content: '';
+  position: absolute;
+  inset: -15px 0 auto;
+  height: 16px;
+  background: radial-gradient(circle at 20px 20px, var(--band) 19.5px, transparent 20px) 0 0 / 40px 16px repeat-x;
+}
+[data-style="banana"] .section-facts { --band: var(--tint-b); }
+[data-style="banana"] .section-links { --band: var(--tint-c); }
+[data-style="banana"] .section-projects { --band: var(--tint-a); }
+[data-style="banana"] .section-experience { --band: var(--tint-b); }
+[data-style="banana"] .section-skills { --band: var(--tint-c); }
+[data-style="banana"] .hero-section { display: block; min-height: 0; }
+[data-style="banana"] .hero-copy { max-width: none; padding: 0 var(--side) 30px; }
+[data-style="banana"] .art-hero { width: 100%; margin: 0; padding: 0; }
+[data-style="banana"] .art-panel { height: max(290px, 34vw); aspect-ratio: auto; }
+[data-style="banana"] .art-panel > svg:first-child { border-width: 4px 0 0; border-radius: 0; box-shadow: none; }
+[data-style="banana"] .art-sfx { top: 22px; bottom: auto; left: var(--side); transform-origin: 0 0; }
+[data-style="banana"] .experience-list { counter-reset: step; display: grid; gap: 26px; }
+[data-style="banana"] .experience-list::before,
+[data-style="banana"] .experience-list::after { display: none; }
+[data-style="banana"] .experience-item { counter-increment: step; padding: 20px 22px 20px 82px; border: 4px solid var(--ink); border-radius: 22px; background: var(--surface); }
+[data-style="banana"] .experience-item::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  top: 18px;
+  left: 18px;
+  width: 46px;
+  height: 46px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--banana);
+  box-shadow: none;
+  color: #1c2030;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  animation: none;
+}
+/* The belt from one step to the next. */
+[data-style="banana"] .experience-item:not(:last-child)::after { content: ''; position: absolute; left: 34px; top: calc(100% + 4px); width: 14px; height: 26px; background: repeating-linear-gradient(var(--ink) 0 6px, var(--banana) 6px 11px); }
+@media (min-width: 851px) {
+  [data-style="banana"] .portfolio { padding-top: 92px; }
+  [data-style="banana"] .hero-copy { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: center; }
+  [data-style="banana"] .about-header { grid-row: 1 / span 2; margin: 0; }
+  [data-style="banana"] .section-facts .facts-list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 16px; }
+  [data-style="banana"] .section-facts .fact { display: block; }
+  [data-style="banana"] .links-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  [data-style="banana"] .project-tile { rotate: -1.2deg; }
+  [data-style="banana"] li:nth-child(even) > .project-tile { rotate: 1.2deg; }
+  [data-style="banana"] .skills-list { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
+  [data-style="banana"] .skill-group { display: block; }
+  [data-style="banana"] .skill-tags { margin-top: 8px; }
+}
+@media (max-width: 540px) {
+  [data-style="banana"] .portfolio { --side: 18px; }
+  [data-style="banana"] .about-name { font-size: clamp(23px, 7.4vw, 34px); }
+  [data-style="banana"] .experience-item { padding: 74px 16px 18px; }
+  [data-style="banana"] .section-heading { margin-left: 0; }
+}

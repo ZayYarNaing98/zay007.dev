@@ -1,0 +1,238 @@
+/* Anime theme (data-style="anime"). Only overrides live here: the layout comes
+   from App.css. Sections become manga panels with ink outlines and hard
+   shadows. Dark is a twilight sky; light is a clear summer day. */
+[data-style="anime"] {
+  --terminal-bg: #1c1b3d;
+  --fg: #f6f1ff;
+  --muted: #b9b2da;
+  --border: #4a4580;
+  --tag-bg: #2c2a5a;
+  --tag-fg: #e9e2ff;
+  --accent: #ff8fb8;
+  --link: #ff9fc3;
+  --link-hover: #ffe0ec;
+  --on-accent: #2a0a1e;
+  --ok: #7ef0c1;
+  --surface: #27254f;
+  --toggle-bg: #27254f;
+  --toggle-hover: #37346b;
+  --rune-gold: #ffd166;
+  --ink: #080918;
+  --paper: #1e1d42;
+  --tone: rgba(255, 143, 184, 0.13);
+
+  --sky-1: #14173d;
+  --sky-2: #4b2a78;
+  --sky-3: #f2779b;
+  --orb: #fff0c9;
+  --orb-shade: #f3c98f;
+  --cloud: #d58bc0;
+  --cloud-shade: #8a519c;
+  --fuji: #3f3a7c;
+  --fuji-shade: #322d68;
+  --snow: #f7e6ff;
+  --town: #231f4f;
+  --window: #ffd166;
+  --hill: #1d3350;
+  --hill-shade: #15253e;
+  --hair: #2b2342;
+  --hair-shine: #7d6bb5;
+  --jacket: #3f6fd8;
+  --jacket-line: #24468f;
+  --trousers: #2a2850;
+  --shoe: #f6f1ff;
+  --scarf: #f0405f;
+  --bag: #ffb83d;
+  --bag-line: #7a4300;
+  --skin: #ffd3b5;
+  --cat: #f6f1ff;
+  --torii: #e8453c;
+  --petal: #ffc2d9;
+}
+
+[data-style="anime"][data-theme="light"] {
+  --terminal-bg: #dff2fd;
+  --fg: #1b2040;
+  --muted: #555c80;
+  --border: #c3cbe2;
+  --tag-bg: #fff0f5;
+  --tag-fg: #4a1c36;
+  --accent: #c2255c;
+  --link: #b01e52;
+  --link-hover: #6d0f31;
+  --on-accent: #ffffff;
+  --ok: #0c7a4b;
+  --surface: #fff7fa;
+  --toggle-bg: #ffffff;
+  --toggle-hover: #ffe6ef;
+  --rune-gold: #e8590c;
+  --ink: #1b2040;
+  --paper: #ffffff;
+  --tone: rgba(194, 37, 92, 0.1);
+
+  --sky-1: #2f9be6;
+  --sky-2: #7fcbf5;
+  --sky-3: #dff5ff;
+  --orb: #fff6d6;
+  --orb-shade: #ffd98a;
+  --cloud: #ffffff;
+  --cloud-shade: #bfe0f5;
+  --fuji: #6f93cf;
+  --fuji-shade: #5a7dbb;
+  --snow: #ffffff;
+  --town: #a9bfdf;
+  --window: #f4fbff;
+  --hill: #7ccb6a;
+  --hill-shade: #55aa55;
+  --hair: #33263f;
+  --hair-shine: #8b74a8;
+  --petal: #ff86b0;
+  --trousers: #3a3f66;
+}
+
+/* ── Page sky ── */
+[data-style="anime"] body::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #10132e 0%, #2a1f5c 45%, #6b3476 80%, #b4507f 100%);
+}
+[data-style="anime"][data-theme="light"] body::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.5) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #8fd0f5 0%, #c5e8fb 45%, #ffe9f0 100%);
+}
+[data-style="anime"][data-theme="light"] .scene-3d { opacity: 1; }
+
+/* ── Hero panel ── */
+.anime-hero .art-sfx {
+  top: 18px;
+  bottom: auto;
+  left: -16px;
+  writing-mode: vertical-rl;
+  font: 900 40px/1 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif;
+  letter-spacing: -2px;
+  -webkit-text-stroke-color: var(--ink);
+  transform: translateZ(40px) rotate(-7deg);
+  transform-origin: 50% 50%;
+}
+.ah-stars path { fill: #fff; }
+[data-theme="light"] .ah-stars, [data-theme="light"] .ah-comet { display: none; }
+.ah-comet { fill: #d9f3ff; opacity: 0.85; }
+.ah-windows { fill: var(--window); }
+.ah-torii path { fill: var(--torii); }
+.ah-torii path:last-child { fill: var(--ink); }
+.ah-grass { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+
+@keyframes ah-twinkle { 50% { opacity: 0.25; } }
+/* A gust: everything leans the way the scarf flies. */
+@keyframes ah-gust { from { transform: translate(480px, -90px) rotate(0); } to { transform: translate(-560px, 120px) rotate(-30deg); } }
+@keyframes ah-hair { to { transform: skewX(9deg); } }
+@keyframes ah-comet { 0% { transform: translate(330px, -150px); opacity: 0; } 4% { opacity: 1; } 16%, 100% { transform: translate(-190px, 86px); opacity: 0; } }
+@keyframes ah-drift { to { transform: translateX(-26px); } }
+@keyframes ah-wave { to { transform: skewY(7deg) scaleX(1.06); } }
+@keyframes ah-sway { to { transform: rotate(-14deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .ah-stars path { animation: ah-twinkle 4s ease-in-out infinite; }
+  .ah-gust { animation: ah-gust linear infinite; }
+  .ah-hair { transform-box: fill-box; transform-origin: 50% 100%; animation: ah-hair 1.1s ease-in-out infinite alternate; }
+  .ah-comet { animation: ah-comet 8s ease-in infinite; }
+  .ah-cloud { animation: ah-drift 14s ease-in-out infinite alternate; }
+  .ah-cloud-far { animation-duration: 22s; }
+  .ah-scarf { transform-box: fill-box; transform-origin: 100% 50%; animation: ah-wave 1.3s ease-in-out infinite alternate; }
+  .ah-tail { transform-box: fill-box; transform-origin: 0 100%; animation: ah-sway 1.8s ease-in-out infinite alternate; }
+}
+
+/* ── Manga panels ── */
+[data-style="anime"] .section:not(.hero-section) {
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background:
+    linear-gradient(225deg, transparent, var(--paper) 190px),
+    radial-gradient(circle, var(--tone) 1.8px, transparent 2.2px) 0 0 / 9px 9px,
+    var(--paper);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+[data-style="anime"] .hero-copy {
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+[data-style="anime"] .section-heading {
+  width: fit-content;
+  margin: -38px 0 20px -10px;
+  padding: 5px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  transform: rotate(-1.5deg);
+}
+[data-style="anime"] .section-heading::before {
+  background: currentColor;
+  -webkit-mask-image: var(--sakura);
+  mask-image: var(--sakura);
+  filter: none;
+}
+[data-style="anime"] .section-heading::after { display: none; }
+.heading-jp {
+  padding-left: 10px;
+  border-left: 2px solid currentColor;
+  font-family: 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif;
+  letter-spacing: 0.1em;
+}
+
+/* ── Details ── */
+[data-style="anime"] .about-name {
+  letter-spacing: -1px;
+  font-weight: 900;
+  text-shadow: 2px 2px 0 var(--accent), 4px 4px 0 var(--ink);
+}
+[data-style="anime"][data-theme="light"] .about-name { text-shadow: 2px 2px 0 #ffb3cd; }
+[data-style="anime"] .about-avatar { border: 3px solid var(--ink); box-shadow: none; }
+[data-style="anime"] .avatar-3d::before { border: 3px solid var(--ink); background: var(--rune-gold); box-shadow: none; }
+[data-style="anime"] .btn { border: 3px solid var(--ink); --btn-depth: var(--ink); }
+[data-style="anime"] .project-tile,
+[data-style="anime"] .project-tile:hover {
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+[data-style="anime"] .project-tile:hover { box-shadow: 7px 7px 0 var(--accent); }
+[data-style="anime"] .project-art {
+  border: 2px solid var(--ink);
+  background: repeating-conic-gradient(from 0deg at 50% 55%, var(--tone) 0 6deg, transparent 6deg 15deg), var(--terminal-bg);
+}
+[data-style="anime"] .experience-item { border-left-color: var(--border); }
+[data-style="anime"] .footer {
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  padding: 20px;
+  background: var(--paper);
+}
+
+:root {
+  --sakura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='-12 -12 24 24'%3E%3Cdefs%3E%3Cpath id='p' d='M0-1.6C-5-5-4.4-10-1.6-11.4L0-9.6 1.6-11.4C4.4-10 5-5 0-1.6Z'/%3E%3C/defs%3E%3Cuse href='%23p'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 540px) {
+  .anime-hero .art-sfx { font-size: 30px; left: 2px; }
+}
+
+/* ── Layout: a manga spread ──
+   The picture opens the page on the left, and panels of uneven width share rows. */
+@media (min-width: 851px) {
+  [data-style="anime"] .portfolio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 30px; }
+  [data-style="anime"] .portfolio > * { grid-column: 1 / -1; }
+  [data-style="anime"] .hero-section { grid-template-columns: 1fr 1.1fr; }
+  [data-style="anime"] .hero-copy { order: 2; }
+  [data-style="anime"] .portfolio > .section-facts { grid-column: span 5; }
+  [data-style="anime"] .portfolio > .section-links { grid-column: span 7; }
+  [data-style="anime"] .portfolio > .section-experience { grid-column: span 8; }
+  [data-style="anime"] .portfolio > .section-skills { grid-column: span 4; }
+  [data-style="anime"] .section-facts .fact { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; }
+  [data-style="anime"] .skill-group { grid-template-columns: 1fr; gap: 6px; margin-bottom: 8px; }
+}

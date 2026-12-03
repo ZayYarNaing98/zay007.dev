@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-style="mystic">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -30,14 +30,19 @@
 
     <meta name="theme-color" content="#150729" />
 
-    <!-- Pick the theme before first paint: saved choice, else system setting, else dark. -->
+    <!-- Pick the theme before first paint. Look: saved choice, else mystic. Dark or light: saved choice, else system setting. -->
     <script>
-      var t
-      try { t = localStorage.getItem('theme') } catch (e) {}
+      var t, s
+      try { t = localStorage.getItem('theme'); s = localStorage.getItem('style') } catch (e) {}
+      // Browser bar colour per look, [dark, light]: the top of the page's sky (same values in src/theme.ts).
+      var bars = { mystic: ['#150729', '#f2eafb'], anime: ['#10132e', '#8fd0f5'], spider: ['#0a1130', '#b9d6ff'], alien: ['#050b07', '#e9f7e6'], robocat: ['#0c2a4d', '#bfe8ff'], bat: ['#08090c', '#d4d7dc'], banana: ['#121d3b', '#fff7d1'] }
+      if (!Object.keys(bars).includes(s)) s = 'mystic'
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
       document.documentElement.setAttribute('data-theme', t)
-      // Browser bar colour matches the top of the page's sky (kept in sync by src/theme.ts).
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f2eafb' : '#150729')
+      document.documentElement.setAttribute('data-style', s)
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', bars[s][t === 'light' ? 1 : 0])
+      // Each look has its own tab icon (same rule in src/theme.ts).
+      if (s !== 'mystic') document.querySelector('link[rel="icon"]').setAttribute('href', '/favicons/' + s + '.svg')
     </script>
 
     <!-- Agent-readable resources -->

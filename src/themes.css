@@ -1,0 +1,171 @@
+/* Shared by every look except Mystic: an illustrated hero panel, and page
+   sections as panels with a label on their top edge. Colours and outlines
+   come from each look's own file. The theme picker is at the end. */
+:where([data-style]:not([data-style="mystic"])) .terminal-bg { display: none; }
+:where([data-style]:not([data-style="mystic"])) .hero-section { gap: 40px; }
+:where([data-style]:not([data-style="mystic"])) .section { margin-bottom: 52px; }
+:where([data-style]:not([data-style="mystic"])) .section:not(.hero-section) { padding: 24px 26px 26px; }
+:where([data-style]:not([data-style="mystic"])) .hero-copy { padding: 24px; }
+:where([data-style]:not([data-style="mystic"])) .section-heading::after { display: none; }
+/* Flat, so the tilted art is not cut off where it passes behind its backdrop (every look). */
+.project-art { transform-style: flat; }
+:where([data-style]:not([data-style="mystic"])) .project-art-grid { display: none; }
+
+.art-hero { min-width: 0; }
+.art-panel { position: relative; height: 430px; }
+.art-panel > svg:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 10px 10px 0 var(--accent);
+}
+.art-sfx {
+  position: absolute;
+  bottom: 22px;
+  left: -14px;
+  font-size: 38px;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--rune-gold);
+  -webkit-text-stroke: 7px var(--ink);
+  paint-order: stroke fill;
+  transform: translateZ(40px) rotate(-6deg);
+  transform-origin: 0 100%;
+}
+[data-theme="light"] .art-sfx { -webkit-text-stroke-color: #ffffff; }
+
+@media (max-width: 850px) {
+  .art-hero { width: min(100%, 480px); margin: 12px auto 0; padding-right: 10px; }
+  /* The drawing's own shape, so nothing is cropped at any width. */
+  .art-panel { height: auto; aspect-ratio: 480 / 460; }
+}
+@media (max-width: 540px) {
+  .art-sfx { left: -4px; bottom: 16px; font-size: 28px; }
+  :where([data-style]:not([data-style="mystic"])) .hero-copy { padding: 18px 16px 22px; }
+  :where([data-style]:not([data-style="mystic"])) .section:not(.hero-section) { padding: 22px 16px; }
+}
+
+/* ── Theme controls (every look) ── */
+.theme-controls { position: fixed; top: 20px; right: 24px; z-index: 10; display: flex; gap: 8px; }
+.theme-controls .theme-toggle { position: static; background: var(--terminal-bg); }
+.theme-menu { position: relative; }
+.theme-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--terminal-bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-menu-button:hover { border-color: var(--accent); }
+.theme-menu-button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.theme-menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 190px;
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: var(--terminal-bg);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+.theme-menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.theme-menu-list button:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.theme-menu-list button:focus-visible { outline-offset: -2px; }
+.theme-menu-list button[aria-checked="true"]::after { content: '✓'; margin-left: auto; color: var(--accent); }
+.theme-swatch { flex: none; width: 22px; height: 22px; border: 2px solid var(--fg); border-radius: 50%; }
+
+/* On phones and tablets the controls sit in a bar, so they never cover text. */
+@media (max-width: 850px) {
+  .theme-controls {
+    inset: 0 0 auto;
+    justify-content: flex-end;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--terminal-bg) 92%, transparent);
+  }
+  .portfolio { padding-top: 88px; }
+}
+
+/* ── Loading screen on a theme switch ──
+   Lasts LOADING_MS (App.tsx). Each look sets its own icon and movement. */
+.theme-loader {
+  --loader-icon: var(--rune-sigil);
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: var(--terminal-bg);
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  animation: theme-loader 1s linear both;
+}
+.theme-loader-icon {
+  width: 92px;
+  height: 92px;
+  background: linear-gradient(135deg, var(--rune-gold), var(--accent));
+  -webkit-mask: var(--loader-icon) center / contain no-repeat;
+  mask: var(--loader-icon) center / contain no-repeat;
+}
+[data-style="anime"] .theme-loader { --loader-icon: var(--sakura); }
+[data-style="spider"] .theme-loader { --loader-icon: var(--web-icon); }
+[data-style="alien"] .theme-loader { --loader-icon: var(--dial-icon); }
+[data-style="robocat"] .theme-loader { --loader-icon: var(--cat-icon); }
+[data-style="bat"] .theme-loader { --loader-icon: var(--bat-icon); }
+[data-style="banana"] .theme-loader { --loader-icon: var(--banana-icon); }
+@keyframes theme-loader { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes loader-spin { to { transform: rotate(360deg); } }
+@keyframes loader-drop { 0% { transform: translateY(-60vh) scale(0.6); } 55% { transform: translateY(10px); } 75%, 100% { transform: none; } }
+@keyframes loader-click { 0% { transform: rotate(0) scale(1); } 45% { transform: rotate(90deg) scale(1.2); } 100% { transform: rotate(180deg) scale(1); } }
+@keyframes loader-hop { 50% { transform: translateY(-26px) rotate(8deg); } }
+@keyframes loader-flap { 50% { transform: scaleX(0.55) translateY(-8px); } }
+@keyframes loader-wobble { 0%, 100% { transform: rotate(-24deg) scale(1.08, 0.94); } 50% { transform: rotate(24deg) translateY(-14px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-loader-icon { animation: loader-spin 1.6s linear infinite; }
+  [data-style="spider"] .theme-loader-icon { animation: loader-drop 0.8s ease-out both; }
+  [data-style="alien"] .theme-loader-icon { animation: loader-click 1s ease-in-out infinite; }
+  [data-style="robocat"] .theme-loader-icon { animation: loader-hop 0.5s ease-in-out infinite; }
+  [data-style="bat"] .theme-loader-icon { animation: loader-flap 0.34s ease-in-out infinite; }
+  [data-style="banana"] .theme-loader-icon { animation: loader-wobble 0.5s ease-in-out infinite; }
+}
+:root {
+  --dial-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill-rule='evenodd' d='M0-11.5a11.5 11.5 0 1 0 .01 0ZM0-9a9 9 0 1 1-.01 0ZM0-7.4 6 0 0 7.4-6 0Z'/%3E%3C/svg%3E");
+  --cat-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M3 3q0-1.6 1.4-.8L9 5h6l4.6-2.8Q21 1.4 21 3v10q0 8-9 8t-9-8ZM6.500 9Q5.500 9 5.500 10.500V13q0 4 4 4h5q4 0 4-4v-2.500Q18.500 9 17.500 9ZM8 13q1.500-3 3 0ZM13 13q1.500-3 3 0Z'/%3E%3C/svg%3E");
+  --banana-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1 0 30 31'%3E%3Cpath d='M19.5 2.5 22.5 2 23 6Q29 17 20 25 13 30.5 5.5 28.5 3.5 27.5 4.5 25.5 12 24 15.5 18 19 12 19.5 6Z'/%3E%3C/svg%3E");
+  --bat-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-64 -40 128 80'%3E%3Cpath d='M-4-6C-18-12-26-26-34-30-44-26-56-14-62 6-52 0-44 2-40 10-34 2-26 4-22 14-18 6-10 6-4 12L0 24 4 12C10 6 18 6 22 14 26 4 34 2 40 10 44 2 52 0 62 6 56-14 44-26 34-30 26-26 18-12 4-6L7-18 5-11Q0-13-5-11L-7-18Z'/%3E%3C/svg%3E");
+}
