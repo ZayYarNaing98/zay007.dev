@@ -1,5 +1,6 @@
 // Alien theme: an original alien wrist device. Its dial cycles through four
-// creature silhouettes (CSS animation in src/alien.css).
+// creature silhouettes: the ring clicks round, the window flashes and a wave of
+// energy goes out at each change (CSS animation in src/alien.css).
 
 const point = (deg: number, r: number) => {
   const a = (deg * Math.PI) / 180
@@ -57,9 +58,11 @@ export default function AlienHero() {
           </g>
           <g className="al-lights">
             <path d="M-147-20h14v40h-14ZM133-20h14v40h-14Z" />
-            {[45, 135, 225, 315].map(a => <circle key={a} r="6" transform={`rotate(${a}) translate(129 0)`} />)}
           </g>
-          <path className="al-ticks" d={TICKS} />
+          <g className="al-bezel">
+            {[45, 135, 225, 315].map(a => <circle key={a} r="6" fill="var(--glow)" stroke="var(--ink)" strokeWidth="2" transform={`rotate(${a}) translate(129 0)`} />)}
+            <path className="al-ticks" d={TICKS} />
+          </g>
 
           {/* Dial: a diamond window with one creature at a time */}
           <circle r="98" fill="var(--case-dark)" stroke="var(--glow)" strokeWidth="5" />
@@ -72,6 +75,7 @@ export default function AlienHero() {
             </g>
             <rect className="al-flash" x="-80" y="-90" width="160" height="180" />
           </g>
+          <circle className="al-wave" r="100" />
           <path className="al-shine" d="M-84-62A104 104 0 0 1-20-102" />
         </svg>
         <span className="art-sfx">DEPLOY TIME!</span>

@@ -259,7 +259,7 @@ export default function SpellCircle({ dark }: { dark: boolean }) {
       raf = requestAnimationFrame(frame)
     }
 
-    // Hidden (e.g. display: none on phones) means zero size: don't animate.
+    // Zero size (e.g. display: none): don't animate.
     const start = () => {
       if (still || raf || document.hidden || !width) return
       last = performance.now()

@@ -56,7 +56,7 @@ Two independent choices on `<html>`: `data-style` (the look: `mystic`, the defau
 
 - `mystic`: the spell-circle look described below. It is also what gets pre-rendered.
 - `anime`: an original manga-panel scene (`src/AnimeHero.tsx`, inline SVG coloured by CSS variables), falling petals (`src/Petals.tsx`) and overrides in `src/anime.css`.
-- `spider`: a comic-book city (`src/SpiderHero.tsx`, which also draws the page's webs) and `src/spider.css`.
+- `spider`: a hooded hero swinging over a comic-book city (`src/SpiderHero.tsx`, which also draws the page's webs) and `src/spider.css`.
 - `alien`: a wrist device whose dial cycles through creatures (`src/AlienHero.tsx`) and `src/alien.css`.
 
 `src/themes.css` holds the layout shared by every look except Mystic, and the picker. All art is original: no characters or logos from existing shows.

@@ -83,6 +83,7 @@
 .al-shine { fill: none; stroke: #ffffff; stroke-width: 6; stroke-linecap: round; opacity: 0.6; }
 .al-creatures path + path { opacity: 0; }
 .al-flash { fill: #f4ffe8; opacity: 0; }
+.al-wave { fill: none; stroke: var(--glow); stroke-width: 10; opacity: 0; }
 [data-style="alien"] .art-panel svg { border-color: var(--accent); border-radius: 18px; box-shadow: 0 0 34px -4px color-mix(in srgb, var(--glow) 60%, transparent); }
 
 /* Each creature shows for a quarter of the 10s loop; the flash hides the swap. */
@@ -95,13 +96,19 @@
   18%, 92% { opacity: 0; }
   100% { opacity: 1; }
 }
+/* The ring has four lights, so a quarter turn per change loops cleanly. */
+@keyframes al-click { 0%, 76% { transform: rotate(0); } 100% { transform: rotate(90deg); } }
+@keyframes al-wave { 0% { transform: scale(1); opacity: 0.9; } 45%, 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes al-charge { 0% { scale: 1.14; } 20%, 100% { scale: 1; } }
 @keyframes al-turn { to { transform: rotate(360deg); } }
 @keyframes al-pulse { 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: no-preference) {
   .al-creatures path { opacity: 0; animation: al-creature 10s infinite; }
   .al-flash { animation: al-flash 2.5s infinite; }
   .al-rays { animation: al-turn 60s linear infinite; }
-  .al-ticks { animation: al-turn 40s linear infinite reverse; }
+  .al-bezel { animation: al-click 2.5s ease-in-out infinite; }
+  .al-wave { animation: al-wave 2.5s ease-out infinite; }
+  .alien-hero .art-sfx { animation: al-charge 2.5s ease-out infinite; }
   .al-lights { animation: al-pulse 2.5s ease-in-out infinite; }
   .alien-bg span { animation: al-rise linear infinite; }
 }

@@ -7,6 +7,8 @@ const STARS = [[40, 46], [92, 92], [150, 34], [66, 150], [128, 128], [204, 66], 
 // Town skyline: x, width and height of each building.
 const TOWN = [[0, 34, 40], [30, 26, 62], [58, 40, 34], [96, 24, 54], [122, 36, 30], [162, 30, 44], [196, 44, 26], [244, 28, 50], [274, 38, 32], [314, 26, 60], [342, 40, 36], [384, 30, 52], [416, 34, 30], [446, 34, 48]]
 const GROUND = 352
+// Petals blown across the panel: start height, size, seconds, head start.
+const GUST = [[60, 1, 7, 1], [130, 0.7, 9, 6], [190, 1.2, 6, 3], [250, 0.8, 8, 7.5], [300, 1.1, 6.5, 5], [340, 0.7, 10, 2], [20, 0.8, 8.5, 4]]
 
 export default function AnimeHero() {
   return (
@@ -104,8 +106,10 @@ export default function AnimeHero() {
             <path fill="none" stroke="var(--bag-line)" d="M221 303l-5 6 5 6M230 303l5 6-5 6" />
             <path fill="var(--skin)" d="M218 258h14v14h-14ZM203 246q-5 0-4 6t6 5ZM247 246q5 0 4 6t-6 5Z" />
             <path fill="var(--scarf)" d="M207 266q18-7 36 0 4 8-2 11-16 5-32 0-6-3-2-11Z" />
-            <path className="ah-hair" fill="var(--hair)" d="M204 258l-9-6 4-7-12-6 10-5-9-11 13 0-2-13 12 6 4-12 10 8 9-10 5 11 13-5-1 12 12 2-7 9 8 9-9 4 3 11-9 1-4 7-8-4-8 6-7-5-8 5-5-6Z" />
+            <g className="ah-hair">
+            <path fill="var(--hair)" d="M204 258l-9-6 4-7-12-6 10-5-9-11 13 0-2-13 12 6 4-12 10 8 9-10 5 11 13-5-1 12 12 2-7 9 8 9-9 4 3 11-9 1-4 7-8-4-8 6-7-5-8 5-5-6Z" />
             <path fill="none" stroke="var(--hair-shine)" strokeWidth="3" d="M207 229q16-10 33-1" />
+            </g>
           </g>
 
           {/* Cat */}
@@ -115,6 +119,14 @@ export default function AnimeHero() {
             <path fill="var(--cat)" d="M276 394q-4-26 8-33h6q13 7 9 33Z" />
             <path fill="var(--cat)" d="M274 362l-2-17 9 5h12l9-5-2 17q-3 8-13 8t-13-8Z" />
             <path fill="var(--scarf)" d="M278 367q9 5 18 0v5q-9 5-18 0Z" />
+          </g>
+
+          <g fill="var(--petal)">
+            {GUST.map(([y, size, seconds, start]) => (
+              <g key={y} className="ah-gust" style={{ animationDuration: `${seconds}s`, animationDelay: `-${start}s` }}>
+                <path transform={`translate(${470 - y} ${y}) scale(${size})`} d="M-9 0C-4-8 6-7 9-2L6 0 9 2C6 7-4 8-9 0Z" />
+              </g>
+            ))}
           </g>
         </svg>
         <span className="art-sfx" lang="ja">ヒュウウ</span>

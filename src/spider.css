@@ -29,15 +29,13 @@
   --far: #22306e;
   --near: #121a42;
   --window: #ffd447;
-  --hoodie: #e02b35;
   --sleeve: #2f5fd6;
-  --trousers: #24387f;
-  --shoe: #f3f5ff;
-  --bag: #ffd447;
-  --bag-line: #6b4700;
-  --skin: #ffd3b5;
-  --hair: #2b2342;
-  --hair-shine: #8470b8;
+  --suit: #e8323c;
+  --suit-2: #2f5fd6;
+  --glove: #f3f5ff;
+  --emblem: #ffd447;
+  --mask: #1a1f3d;
+  --visor: #bff4ff;
 }
 [data-style="spider"][data-theme="light"] {
   --terminal-bg: #e4eeff;
@@ -67,7 +65,6 @@
   --far: #93b4e6;
   --near: #5a7cc0;
   --window: #eef6ff;
-  --bag: #ffd447;
 }
 
 [data-style="spider"] body::before {
@@ -91,13 +88,25 @@
 .sh-windows { fill: var(--window); }
 .sh-windows-far { fill: var(--window); opacity: 0.4; }
 .sh-web { fill: none; stroke: var(--web); stroke-width: 1.8; opacity: 0.85; }
-.sh-swing { transform-origin: 300px -60px; }
+.sh-swing { transform-origin: 240px -160px; transform: rotate(8deg); }
+.sh-trail { fill: none; stroke: var(--web); stroke-width: 3; opacity: 0.6; }
 [data-style="spider"] .art-panel svg { box-shadow: 10px 10px 0 var(--sleeve); }
 
-@keyframes sh-swing { from { transform: rotate(9deg); } to { transform: rotate(-8deg); } }
+/* One swing each way per loop. The hero turns round at each end, and the
+   skyline moves against the swing, nearer buildings further. */
+@keyframes sh-swing { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-16deg); } }
+@keyframes sh-turn { 0% { transform: scaleX(-1); } 50%, 100% { transform: scaleX(1); } }
+@keyframes sh-trail { 0%, 12%, 38%, 62%, 88%, 100% { opacity: 0; } 25%, 75% { opacity: 0.8; } }
+@keyframes sh-pan { 0%, 100% { transform: translateX(calc(var(--pan) * -1)); } 50% { transform: translateX(var(--pan)); } }
+@keyframes sh-pop { 0%, 12%, 45%, 100% { scale: 1; } 25% { scale: 1.16; } }
 @keyframes sh-dangle { from { transform: translateY(-110px) rotate(2deg); } to { transform: translateY(0) rotate(-2deg); } }
 @media (prefers-reduced-motion: no-preference) {
-  .sh-swing { animation: sh-swing 2.6s ease-in-out infinite alternate; }
+  .sh-swing { animation: sh-swing 4s ease-in-out infinite; }
+  .sh-hero { animation: sh-turn 4s step-end infinite; }
+  .sh-trail { animation: sh-trail 4s linear infinite; }
+  .sh-city { --pan: 26px; animation: sh-pan 4s ease-in-out infinite; }
+  .sh-city-far { --pan: 10px; animation: sh-pan 4s ease-in-out infinite; }
+  .spider-hero .art-sfx { animation: sh-pop 2s ease-out infinite; }
   .page-spider { animation: sh-dangle 7s ease-in-out infinite alternate; }
 }
 

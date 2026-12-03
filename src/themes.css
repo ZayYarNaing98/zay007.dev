@@ -33,15 +33,16 @@
   -webkit-text-stroke: 7px var(--ink);
   paint-order: stroke fill;
   transform: translateZ(40px) rotate(-6deg);
+  transform-origin: 0 100%;
 }
 [data-theme="light"] .art-sfx { -webkit-text-stroke-color: #ffffff; }
 
 @media (max-width: 850px) {
   .art-hero { width: min(100%, 480px); margin: 12px auto 0; padding-right: 10px; }
-  .art-panel { height: 380px; }
+  /* The drawing's own shape, so nothing is cropped at any width. */
+  .art-panel { height: auto; aspect-ratio: 480 / 460; }
 }
 @media (max-width: 540px) {
-  .art-panel { height: 300px; }
   .art-sfx { left: -4px; bottom: 16px; font-size: 28px; }
   [data-style]:not([data-style="mystic"]) .hero-copy { padding: 18px 16px 22px; }
   [data-style]:not([data-style="mystic"]) .section:not(.hero-section) { padding: 22px 16px; }

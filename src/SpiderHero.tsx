@@ -1,10 +1,18 @@
-// Spider theme: an original comic scene. The developer from the anime theme
-// swings over the city on a web line. Colours are CSS variables from
+// Spider theme: an original comic scene. A hooded hero with a visor swings
+// across the city on a web line, and the skyline shifts the other way. Colours are CSS variables from
 // src/spider.css, so dark (night) and light (day) share the drawing.
 
 // Skyline: x, width and height of each building, far row then near row.
-const FAR = [[-6, 52, 190], [50, 40, 240], [94, 56, 170], [154, 38, 220], [196, 60, 150], [262, 44, 205], [310, 54, 255], [368, 42, 185], [414, 72, 225]]
-const NEAR = [[-6, 78, 118], [78, 58, 84], [142, 84, 60], [232, 66, 92], [304, 76, 66], [386, 100, 132]]
+const FAR = [[-60, 50, 215], [-6, 52, 190], [50, 40, 240], [94, 56, 170], [154, 38, 220], [196, 60, 150], [262, 44, 205], [310, 54, 255], [368, 42, 185], [414, 72, 225], [490, 50, 175]]
+const NEAR = [[-66, 60, 78], [-6, 78, 118], [78, 58, 84], [142, 84, 60], [232, 66, 92], [304, 76, 66], [386, 100, 132], [486, 60, 88]]
+
+// Arms and legs as thick lines, back to front; `end` is the glove or boot.
+const LIMBS = [
+  { d: 'M24 108 48 130 76 124', color: 'var(--suit-2)', end: 'M70 126 84 120' },
+  { d: 'M2 62-26 78-48 66', color: 'var(--suit)', end: 'M-48 66-52 63' },
+  { d: 'M22 62 24 34 2 4', color: 'var(--suit)', end: 'M2 4 0 0' },
+  { d: 'M10 110-20 124-8 152', color: 'var(--suit-2)', end: 'M-10 147-5 158' },
+]
 
 /** A web spun in the top left corner of its box: spokes joined by sagging threads. */
 function webPath(size: number, spokes: number, rings: number): string {
@@ -76,6 +84,7 @@ export default function SpiderHero() {
           <path fill="url(#sh-dots)" d="M0 460V210Q240 300 480 120V460Z" />
           <circle cx="330" cy="130" r="86" fill="var(--orb)" stroke="var(--ink)" strokeWidth="3" />
 
+          <g className="sh-city-far">
           <g fill="var(--far)">
             {FAR.map(([x, w, h]) => <rect key={x} x={x} y={460 - h} width={w} height={h} />)}
             <path d="M68 222V190h4v32ZM334 207V168h4v39Z" />
@@ -87,6 +96,8 @@ export default function SpiderHero() {
               ),
             )}
           </g>
+          </g>
+          <g className="sh-city">
           <g fill="var(--near)" stroke="var(--ink)" strokeWidth="3">
             {NEAR.map(([x, w, h]) => <rect key={x} x={x} y={460 - h} width={w} height={h + 10} />)}
             <path d="M16 342v-22h30v22ZM410 328v-26h34v26ZM406 302h42l-21-16Z" />
@@ -101,30 +112,36 @@ export default function SpiderHero() {
             )}
           </g>
 
+          </g>
+
           <path className="sh-web" d={HERO_WEB} />
 
-          {/* The swing turns around the top of the web line. */}
+          {/* The swing turns around a point above the panel. The hero is drawn
+              with the gripping hand at 0,0 and flips at the end of each swing. */}
           <g className="sh-swing">
-            <path d="M300-60 262 196" fill="none" stroke="var(--web)" strokeWidth="3.5" />
-            <g transform="translate(236 262) rotate(14)" stroke="var(--ink)" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round">
-              {/* Legs: one tucked, one trailing */}
-              <path fill="var(--trousers)" d="M-18 34-34 66q-2 8 6 10l30 8 4-13-22-9 14-24Z" />
-              <path fill="var(--shoe)" d="M-2 72 12 75q8 5 4 13l-20-5Z" />
-              <path fill="var(--trousers)" d="M2 36 24 68l-8 36 14 4 12-40q1-5-2-9L18 32Z" />
-              <path fill="var(--shoe)" d="M16 102l15 4 1 14q-12 2-22-5Z" />
-              {/* Free arm */}
-              <path fill="var(--sleeve)" d="M-16-18-46 4l-16-12-8 10 20 18q5 3 10 0L-12 2Z" />
-              <circle cx="-67" cy="-4" r="7" fill="var(--skin)" />
-              {/* Hoodie, bag, gripping arm */}
-              <path fill="var(--hoodie)" d="M-20-20q20-12 40 0l2 58q-22 10-44 0Z" />
-              <path fill="var(--sleeve)" d="M6-18 10-58l14 1L22-8Z" />
-              <circle cx="17" cy="-62" r="8" fill="var(--skin)" />
-              <path fill="var(--bag)" d="M-12-8h24q4 0 4 4v28q0 4-4 4h-24q-4 0-4-4V-4q0-4 4-4Z" />
-              <path fill="none" stroke="var(--bag-line)" d="M-5 3-11 10l6 7M5 3l6 7-6 7" />
-              {/* Head, hair blown back */}
-              <path fill="var(--hoodie)" d="M-19-18q15-12 32 0-4 10-16 10t-16-10Z" />
-              <path fill="var(--hair)" d="M-20-24-31-28l6-7-13-5 11-6-10-11 14 0-3-13 13 6 3-13 11 8 9-9 4 12 9 0-3 9 6 7-6 6 2 9-9 5-5 8-9-4-8 5Z" />
-              <path fill="none" stroke="var(--hair-shine)" d="M-17-54q12-11 25-4" />
+            <path d="M240-160V186" fill="none" stroke="var(--web)" strokeWidth="3.5" />
+            <g transform="translate(240 184) scale(1.15)">
+              <g className="sh-hero" strokeLinecap="round" strokeLinejoin="round">
+                <path className="sh-trail" d="M62 62h34M74 84h44M98 106h30" />
+                {LIMBS.map(({ d, color, end }) => (
+                  <g key={d} fill="none">
+                    <path d={d} stroke="var(--ink)" strokeWidth="19" />
+                    <path d={d} stroke={color} strokeWidth="13" />
+                    <path d={end} stroke="var(--ink)" strokeWidth="21" />
+                    <path d={end} stroke="var(--glove)" strokeWidth="15" />
+                  </g>
+                ))}
+                <g stroke="var(--ink)" strokeWidth="3">
+                  <path fill="var(--suit)" d="M-4 54Q14 44 28 56L32 112Q18 122 2 112Z" />
+                  <path fill="var(--suit-2)" d="M-4 54 6 112H2ZM28 56 24 115l8-3Z" />
+                  <path fill="none" stroke="var(--emblem)" strokeWidth="4" d="M9 72 2 80l7 8M18 72l7 8-7 8" />
+                  <path fill="none" stroke="var(--emblem)" strokeWidth="5" d="M4 109q13 8 26 0" />
+                  {/* Hood with a pointed back, dark face, one wide visor */}
+                  <path fill="var(--suit)" d="M-32 36Q-34 8-8 6 16 4 34 22 22 24 20 38 18 60-6 60-28 58-32 36Z" />
+                  <path fill="var(--mask)" d="M-28 36Q-28 18-10 17 8 18 8 36 6 54-10 54-26 52-28 36Z" />
+                  <path fill="var(--visor)" d="M-27 30Q-10 38 7 28 8 44-8 44-24 45-27 30Z" />
+                </g>
+              </g>
             </g>
           </g>
         </svg>
