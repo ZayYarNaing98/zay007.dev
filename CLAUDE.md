@@ -52,7 +52,7 @@ Two CSS files, no CSS framework:
 
 ### Themes
 
-Two independent choices on `<html>`: `data-style` (the look: `mystic`, the default, `anime`, `spider`, `alien`, `robocat` or `bat`) and `data-theme` (`dark` or `light`). The inline script in `index.html` sets both before first paint and `src/theme.ts` keeps them in sync; the browser bar colours are in both files.
+Two independent choices on `<html>`: `data-style` (the look: `mystic`, the default, `anime`, `spider`, `alien`, `robocat`, `bat` or `banana`) and `data-theme` (`dark` or `light`). The inline script in `index.html` sets both before first paint and `src/theme.ts` keeps them in sync; the browser bar colours are in both files.
 
 - `mystic`: the spell-circle look described below. It is also what gets pre-rendered.
 - `anime`: an original manga-panel scene (`src/AnimeHero.tsx`, inline SVG coloured by CSS variables), falling petals (`src/Petals.tsx`) and overrides in `src/anime.css`.
@@ -61,10 +61,13 @@ Two independent choices on `<html>`: `data-style` (the look: `mystic`, the defau
 
 - `robocat`: a robot cat on a propeller (`src/RoboCatHero.tsx`) and `src/robocat.css`.
 - `bat`: a caped figure over a gothic city (`src/BatHero.tsx`) and `src/bat.css`.
+- `banana`: bananas working a conveyor belt (`src/BananaHero.tsx`) and `src/banana.css`.
+
+The browser tab icon follows the look: `public/favicon.svg` for Mystic, `public/favicons/<look>.svg` for the rest.
 
 `src/themes.css` holds what the looks other than Mystic share, the theme controls and the loading screen (shown for `LOADING_MS` in `App.tsx` when switching). The picker is `src/ThemeMenu.tsx`. Each look lays the page out differently with the same HTML; see "Layout" in its CSS file. All art is original: no characters or logos from existing shows.
 
-To add a look, add it to `Style`, `STYLES` and `BAR` in `src/theme.ts` and to `bars` in the `index.html` script, choose its hero and background in `App.tsx`, and write its CSS file.
+To add a look, add it to `Style`, `STYLES` and `BAR` in `src/theme.ts` and to `bars` in the `index.html` script, choose its hero and background in `App.tsx`, add its tab icon to `public/favicons/`, give it a loading icon in `src/themes.css`, and write its CSS file.
 
 ### 3D layer
 

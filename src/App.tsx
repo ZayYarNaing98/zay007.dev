@@ -6,8 +6,10 @@ import './spider.css'
 import './alien.css'
 import './robocat.css'
 import './bat.css'
+import './banana.css'
 import AlienHero from './AlienHero'
 import AnimeHero from './AnimeHero'
+import BananaHero from './BananaHero'
 import BatHero from './BatHero'
 import Petals from './Petals'
 import RoboCatHero from './RoboCatHero'
@@ -141,6 +143,7 @@ function background(style: Style, dark: boolean) {
       )
     case 'robocat':
     case 'bat':
+    case 'banana':
       return null // the sky in their CSS is enough
     default:
       return (
@@ -164,6 +167,8 @@ function hero(style: Style, dark: boolean) {
       return <RoboCatHero />
     case 'bat':
       return <BatHero />
+    case 'banana':
+      return <BananaHero />
     default:
       return <SpellCircle dark={dark} />
   }
