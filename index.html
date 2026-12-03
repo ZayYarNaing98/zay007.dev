@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-style="mystic">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -30,14 +30,16 @@
 
     <meta name="theme-color" content="#150729" />
 
-    <!-- Pick the theme before first paint: saved choice, else system setting, else dark. -->
+    <!-- Pick the theme before first paint. Look: saved choice, else mystic. Dark or light: saved choice, else system setting. -->
     <script>
-      var t
-      try { t = localStorage.getItem('theme') } catch (e) {}
+      var t, s
+      try { t = localStorage.getItem('theme'); s = localStorage.getItem('style') } catch (e) {}
+      if (s !== 'anime') s = 'mystic'
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
       document.documentElement.setAttribute('data-theme', t)
+      document.documentElement.setAttribute('data-style', s)
       // Browser bar colour matches the top of the page's sky (kept in sync by src/theme.ts).
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f2eafb' : '#150729')
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', s === 'anime' ? (t === 'light' ? '#8fd0f5' : '#10132e') : (t === 'light' ? '#f2eafb' : '#150729'))
     </script>
 
     <!-- Agent-readable resources -->

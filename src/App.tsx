@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 import './App.css'
+import './anime.css'
+import AnimeHero from './AnimeHero'
+import Petals from './Petals'
 import Scene3D from './Scene3D'
 import SpellCircle from './SpellCircle'
 import TerminalBg from './TerminalBg'
 import ViewCount from './ViewCount'
 import { data } from './data'
-import { useDarkTheme } from './theme'
+import { STYLES, useDarkTheme, useStyle } from './theme'
 
 // Highlights beyond this count are tucked into a <details> toggle.
 // They stay in the pre-rendered HTML, so crawlers still see them.
@@ -105,8 +108,15 @@ function MoonIcon() {
   )
 }
 
+// The anime theme adds a Japanese label to each section heading.
+function HeadingJp({ children }: { children: string }) {
+  return <span className="heading-jp" lang="ja" aria-hidden="true">{children}</span>
+}
+
 export default function App() {
   const [dark, toggleTheme] = useDarkTheme()
+  const [style, chooseStyle] = useStyle()
+  const anime = style === 'anime'
   const timelineRef = useRef<HTMLOListElement>(null)
 
   // Experience thread: fill the timeline down to the reader's position (60%
@@ -199,15 +209,30 @@ export default function App() {
 
   return (
     <>
-      <Scene3D dark={dark} />
-      <TerminalBg />
-      <button
-        className="theme-toggle"
-        onClick={toggleTheme}
-        aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      >
-        {dark ? <SunIcon /> : <MoonIcon />}
-      </button>
+      {anime ? (
+        <Petals dark={dark} />
+      ) : (
+        <>
+          <Scene3D dark={dark} />
+          <TerminalBg />
+        </>
+      )}
+      <div className="theme-controls">
+        <div className="style-picker" role="group" aria-label="Theme">
+          {STYLES.map((s) => (
+            <button key={s.id} type="button" aria-pressed={s.id === style} onClick={() => chooseStyle(s.id)}>
+              {s.label}
+            </button>
+          ))}
+        </div>
+        <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {dark ? <SunIcon /> : <MoonIcon />}
+        </button>
+      </div>
       <main className="portfolio">
         {/* About */}
         <section className="section hero-section" aria-labelledby="about-name">
@@ -239,12 +264,12 @@ export default function App() {
               </a>
             </div>
           </div>
-          <SpellCircle dark={dark} />
+          {anime ? <AnimeHero /> : <SpellCircle dark={dark} />}
         </section>
 
         {/* Quick facts */}
         <section className="section section-compact" aria-labelledby="facts-heading">
-          <h2 className="section-heading" id="facts-heading">Quick facts</h2>
+          <h2 className="section-heading" id="facts-heading">Quick facts{anime && <HeadingJp>概要</HeadingJp>}</h2>
           <dl className="facts-list">
             {data.quickFacts.map((f) => (
               <div key={f.label} className="fact">
@@ -257,7 +282,7 @@ export default function App() {
 
         {/* Links */}
         <section className="section section-compact" aria-labelledby="links-heading">
-          <h2 className="section-heading" id="links-heading">Links</h2>
+          <h2 className="section-heading" id="links-heading">Links{anime && <HeadingJp>リンク</HeadingJp>}</h2>
           <ul className="links-list">
             {data.links.map((link) => {
               const Icon = iconMap[link.label]
@@ -282,7 +307,7 @@ export default function App() {
 
         {/* Built by me */}
         <section className="section section-compact" aria-labelledby="projects-heading">
-          <h2 className="section-heading" id="projects-heading">Built by me</h2>
+          <h2 className="section-heading" id="projects-heading">Built by me{anime && <HeadingJp>作品</HeadingJp>}</h2>
           <ul className="projects-grid">
             {data.projects.map((p, index) => (
               <li key={p.href}>
@@ -313,7 +338,7 @@ export default function App() {
 
         {/* Experience */}
         <section className="section" aria-labelledby="experience-heading">
-          <h2 className="section-heading section-heading-ruled" id="experience-heading">Experience</h2>
+          <h2 className="section-heading section-heading-ruled" id="experience-heading">Experience{anime && <HeadingJp>経歴</HeadingJp>}</h2>
           <ol className="experience-list" ref={timelineRef}>
             {data.experience.map((job) => {
               const current = job.period.includes('Present')
@@ -363,7 +388,7 @@ export default function App() {
 
         {/* Skills */}
         <section className="section" aria-labelledby="skills-heading">
-          <h2 className="section-heading section-heading-ruled" id="skills-heading">Skills</h2>
+          <h2 className="section-heading section-heading-ruled" id="skills-heading">Skills{anime && <HeadingJp>技術</HeadingJp>}</h2>
           <dl className="skills-list">
             {data.skills.map((group) => (
               <div key={group.group} className="skill-group">

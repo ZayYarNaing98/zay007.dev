@@ -50,6 +50,15 @@ Two CSS files, no CSS framework:
 - `src/index.css` — global reset, typography, CSS custom properties (`--bg`, `--fg`, `--muted`, `--accent`, `--border`, `--tag-bg`, `--tag-fg`, `--link`), and dark mode overrides via `@media (prefers-color-scheme: dark)`. Edit here to change the colour scheme.
 - `src/App.css` — all layout and component styles, scoped by class names. Edit here to change spacing, card styles, section headings, etc.
 
+### Themes
+
+Two independent choices on `<html>`: `data-style` (the look: `mystic`, the default, or `anime`) and `data-theme` (`dark` or `light`). The inline script in `index.html` sets both before first paint and `src/theme.ts` keeps them in sync; the browser bar colours are in both files.
+
+- `mystic`: the spell-circle look described below. It is also what gets pre-rendered.
+- `anime`: an original manga-panel scene (`src/AnimeHero.tsx`, inline SVG coloured by CSS variables), falling petals (`src/Petals.tsx`) and overrides in `src/anime.css`, which also styles the picker.
+
+To add a look, add it to `STYLES`, `Style`, `BAR` and `getStyle` in `src/theme.ts`, allow it in the `index.html` script, and choose its hero and background in `App.tsx`.
+
 ### 3D layer
 
 No 3D library — everything is hand-rolled:
