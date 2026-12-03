@@ -35,7 +35,7 @@
       var t, s
       try { t = localStorage.getItem('theme'); s = localStorage.getItem('style') } catch (e) {}
       // Browser bar colour per look, [dark, light]: the top of the page's sky (same values in src/theme.ts).
-      var bars = { mystic: ['#150729', '#f2eafb'], anime: ['#10132e', '#8fd0f5'], spider: ['#0a1130', '#b9d6ff'], alien: ['#050b07', '#e9f7e6'], robocat: ['#0c2a4d', '#bfe8ff'], bat: ['#08090c', '#d4d7dc'], banana: ['#121d3b', '#fff7d1'] }
+      var bars = { mystic: ['#150729', '#f2eafb'], anime: ['#10132e', '#8fd0f5'], spider: ['#0a1130', '#b9d6ff'], alien: ['#050b07', '#e9f7e6'], robocat: ['#0c2a4d', '#bfe8ff'], bat: ['#08090c', '#d4d7dc'], banana: ['#121d3b', '#fff7d1'], frost: ['#071722', '#dff0f8'] }
       if (!Object.keys(bars).includes(s)) s = 'mystic'
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
       document.documentElement.setAttribute('data-theme', t)
