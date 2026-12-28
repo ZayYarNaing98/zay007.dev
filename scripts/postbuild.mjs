@@ -82,7 +82,7 @@ const llms = [
   ...data.quickFacts.map((f) => `- **${f.label}**: ${f.value}`),
   '',
   '## Links',
-  ...data.links.map((l) => `- [${l.label}](${l.href}): ${l.display}`),
+  ...data.links.map((l) => `- [${l.label}](${new URL(l.href, SITE).href}): ${l.display}`),
   '',
   '## Built by me',
   ...data.projects.map((p) => `- [${p.name}](${p.href}): ${p.description}`),

@@ -9,7 +9,7 @@ Source: [github.com/ZayYarNaing98/zay007.dev](https://github.com/ZayYarNaing98/z
 
 - **React 19** + **TypeScript**
 - **Vite 8** — build tool & dev server
-- **Cloudflare Pages** — deployment
+- **Cloudflare Workers** — static assets, portfolio API and MCP
 - Built with [Claude Code](https://claude.ai/code)
 
 ## Features
@@ -27,24 +27,52 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check + build → dist/
 npm run lint       # eslint
+npm test           # production build and Worker integration tests
 npm run preview    # preview production build
 ```
 
 ## Update Content
 
-All portfolio content (name, bio, links, skills) is in the `data` object at the top of `src/App.tsx`. Edit that object — no other files need changing.
+Edit `src/data.ts` to update the site, Markdown, public API and agent tools together.
+The build creates `llms.txt`, the sitemap and the pre-rendered homepage.
 
-## Deploy to Cloudflare Pages
+## Agent access
+
+The homepage serves HTML by default and Markdown for `Accept: text/markdown`.
+Both versions advertise the catalogs in HTTP `Link` headers. The crawler policy in
+`public/robots.txt` allows search and AI input and opts out of training.
+
+| Resource | Path |
+| --- | --- |
+| API documentation and OpenAPI description | `/api`, `/openapi.json` |
+| Public JSON | `/api/profile`, `/api/projects`, `/api/experience`, `/api/skills`, `/api/resume` |
+| API catalog and agent manifest | `/.well-known/api-catalog`, `/.well-known/ai-catalog.json` |
+| Skill index and instructions | `/.well-known/agent-skills/index.json`, `/.well-known/agent-skills/portfolio/SKILL.md` |
+| Streamable HTTP MCP endpoint and server card | `/mcp`, `/mcp/server-card` |
+
+The five tools in `src/portfolio.ts` read public information without credentials or
+arguments. They run over MCP and in browsers with WebMCP support. The view
+counter remains separate.
+
+## Deploy and verify
+
+The [production workflow](.github/workflows/deploy.yml) deploys the counter and
+the site Worker on `production-*` tags. For a direct release from an authenticated
+machine with the existing `views-counter` service, run `npm run deploy`.
+The Worker must run before static assets to handle content negotiation and
+discovery routes.
+
+After the manifest is live, import [agent-discovery.zone](docs/agent-discovery.zone)
+into the `zayarnaing.com` DNS zone once. It advertises the catalog host through
+DNS-AID. In the Cloudflare dashboard, the equivalent single DNS-only record
+has type `SVCB`, name `_index._agents`, priority `1`, target `zayarnaing.com.`,
+parameters `alpn="h2"` and TTL `300`. The Worker deployment does not edit DNS.
 
 ```bash
-npm run build
-npx wrangler pages deploy dist --project-name=zay007
+curl -i -H 'Accept: text/markdown' https://zayarnaing.com/
+curl -i https://zayarnaing.com/.well-known/ai-catalog.json
+dig +short SVCB _index._agents.zayarnaing.com
 ```
 
-Or connect the GitHub repo in the Cloudflare Pages dashboard for automatic deploys on every push:
-- Build command: `npm run build`
-- Output directory: `dist`
-
-## Custom Domain
-
-Cloudflare Dashboard → Pages → project → **Custom domains** → add your domain.
+Check for a Markdown response, a JSON manifest listing the server card and
+the SVCB answer. Then run the [full scan](https://isitagentready.com/zayarnaing.com).

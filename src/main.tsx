@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { registerPortfolioTools } from './webmcp'
 
 const root = document.getElementById('root')!
 const app = (
@@ -18,3 +19,7 @@ if (root.childElementCount > 0) {
 } else {
   createRoot(root).render(app)
 }
+
+// Register once per page, independent of React re-renders and theme changes.
+const unregister = registerPortfolioTools()
+if (unregister) import.meta.hot?.dispose(unregister)
