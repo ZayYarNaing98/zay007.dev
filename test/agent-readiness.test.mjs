@@ -1,20 +1,26 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import worker from '../dist/zay007_dev/index.js'
 
 const site = 'https://zayarnaing.com'
-const read = file => readFileSync(new URL('../dist/client/' + file, import.meta.url), 'utf8')
+const asset = file => new URL('../dist/client/' + file, import.meta.url)
+const read = file => readFileSync(asset(file), 'utf8')
+const { assets } = JSON.parse(readFileSync(new URL('../dist/zay007_dev/wrangler.json', import.meta.url), 'utf8'))
 
-// Model the configured SPA fallback with the actual production HTML and Markdown.
+// Model the built asset binding, including the configured missing-page behavior.
 const env = {
   ASSETS: {
     fetch(request) {
-      const markdown = new URL(request.url).pathname === '/llms.txt'
-      const body = read(markdown ? 'llms.txt' : 'index.html')
-      return new Response(request.method === 'HEAD' ? null : body, {
-        headers: { 'Content-Type': markdown ? 'text/plain' : 'text/html', Vary: 'Accept-Encoding' },
+      const pathname = new URL(request.url).pathname
+      const path = pathname === '/404' ? '404.html' : pathname.slice(1) || 'index.html'
+      const missing = !existsSync(asset(path))
+      const notFound = missing && assets.not_found_handling === '404-page'
+      const file = missing ? (notFound ? '404.html' : 'index.html') : path
+      return new Response(request.method === 'HEAD' ? null : readFileSync(asset(file)), {
+        status: notFound ? 404 : 200,
+        headers: { 'Content-Type': file.endsWith('.html') ? 'text/html' : 'text/plain', Vary: 'Accept-Encoding' },
       })
     },
   },
@@ -46,7 +52,7 @@ test('homepage content negotiation, discovery links and cache variants', async (
     const response = await send('/?test=1', { headers: { accept } })
     assert.equal(response.status, 200)
     assert.equal(response.headers.get('content-type').split(';')[0], markdown ? 'text/markdown' : 'text/html')
-    assert.equal(await response.text(), read(markdown ? 'llms.txt' : 'index.html'))
+    assert.equal(await response.text(), read(markdown ? 'index.md' : 'index.html'))
     assert.match(response.headers.get('vary'), /Accept-Encoding, Accept/)
     assert.match(response.headers.get('link'), /<\/.well-known\/api-catalog>; rel="api-catalog"/)
     assert.match(response.headers.get('link'), /rel="ai-catalog"/)
@@ -54,6 +60,78 @@ test('homepage content negotiation, discovery links and cache variants', async (
   const head = await send('/', { method: 'HEAD', headers: { accept: 'text/markdown' } })
   assert.equal(head.body, null)
   assert.match(head.headers.get('content-type'), /^text\/markdown/)
+})
+
+const searchPath = '/.well-known/search'
+const search = q => send(searchPath + '?q=' + encodeURIComponent(q))
+
+test('HTML and Markdown advertise the same usable search endpoint', async () => {
+  const html = await (await send('/')).text()
+  const markdown = await (await send('/', { headers: { accept: 'text/markdown' } })).text()
+  const fields = Object.fromEntries(
+    [...html.split('</head>')[0].matchAll(/<meta name="agent:(\w+)" content="([^"]+)"/g)]
+      .map(([, key, value]) => [key, value]),
+  )
+  assert.equal(fields.endpoint, site + searchPath + '?q={query}')
+  assert.equal(fields.method, 'GET')
+  assert.match(fields.instructions, /keywords/)
+  assert.match(await (await send(fields.documentation)).text(), /## Search/)
+  assert.ok(markdown.startsWith('---\nagent:\n'))
+  for (const [key, value] of Object.entries(fields)) {
+    assert.ok(markdown.includes(`  ${key}: ${JSON.stringify(value)}\n`))
+  }
+  assert.ok(markdown.endsWith('---\n\n' + read('llms.txt')))
+  assert.match(read('llms.txt'), /^# /)
+})
+
+test('keyword search ranks matching experience and includes source links and excerpts', async () => {
+  const response = await search('AWS experience')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type'), /^text\/markdown/)
+  assert.match(response.headers.get('accept-query'), /text\/plain/)
+  const text = await response.text()
+  assert.match(text, /^# Search results\n\n## \[DevOps Engineer at Hivelocity/)
+  assert.ok(text.includes(site + '/#experience-heading'))
+  assert.match(text, /platforms on AWS/)
+  assert.match(text, /Infrastructure/)
+  assert.doesNotMatch(text, /Leaptechnology/)
+  assert.equal(await (await search('What experience does ZayYarNaing have with aws?')).text(), text)
+  assert.match(await (await search('DevOps skills')).text(), /^# Search results\n\n## \[Infrastructure/)
+  assert.ok((await (await search('Vim')).text()).includes('[Vim TypeTutor](https://vim.zayarnaing.com/)'))
+  assert.match(await (await search('CI/CD')).text(), /CI\/CD & Observability/)
+  assert.match(await (await search('Yangon')).text(), /Quick facts/)
+  assert.match(await (await search('résumé')).text(), /zayarnaing-cv\.pdf/)
+  assert.match(await (await search('projects')).text(), /Vim TypeTutor/)
+  assert.match(await (await search('zxq987 experience')).text(), /No matching portfolio entries/)
+})
+
+test('search probes, missing keywords and no matches stay Markdown and never echo input', async () => {
+  for (const path of [searchPath, searchPath + '?q=%20', searchPath + '?q=zxq987%0A%23badquery']) {
+    const response = await send(path)
+    assert.equal(response.status, 200)
+    assert.match(response.headers.get('content-type'), /^text\/markdown/)
+    const text = await response.text()
+    assert.match(text, /^# Search results\n\n(Supply keywords|No matching)/)
+    assert.doesNotMatch(text, /zxq987|badquery|<!doctype/i)
+  }
+  assert.equal((await search('a'.repeat(257))).status, 400)
+  assert.equal((await send(searchPath, { method: 'HEAD' })).body, null)
+  assert.equal((await send(searchPath, { method: 'OPTIONS' })).status, 204)
+  assert.equal((await send(searchPath, { method: 'POST' })).status, 405)
+})
+
+test('QUERY supports both advertised formats and rejects invalid bodies', async () => {
+  const query = (type, body) => send(searchPath, {
+    method: 'QUERY', headers: { 'Content-Type': type }, body,
+  })
+  const expected = await (await search('Terraform')).text()
+  assert.match(expected, /infrastructure diagrams/)
+  assert.equal(await (await query('text/plain; charset=utf-8', 'Terraform')).text(), expected)
+  assert.equal(await (await query('application/json', '{"q":"Terraform"}')).text(), expected)
+  assert.equal((await query('application/json', '{')).status, 400)
+  assert.equal((await query('application/json', '{"q":123}')).status, 400)
+  assert.equal((await query('text/html', 'test')).status, 415)
+  assert.equal((await query('text/plain', 'x'.repeat(4097))).status, 413)
 })
 
 test('API catalog points to public documentation, an OpenAPI description and status', async () => {
@@ -144,11 +222,35 @@ test('MCP rejects invalid requests and never exposes the view counter', async ()
   }
 })
 
-test('preserve ordinary pages, counters and redirects while keeping HTML off discovery paths', async () => {
-  for (const path of ['/.well-known/missing', '/api/missing', '/mcp/missing']) {
-    assert.equal((await send(path)).status, 404)
+test('missing pages and assets return 404 without redirecting to the portfolio', async () => {
+  assert.equal(assets.not_found_handling, '404-page')
+  assert.equal(assets.run_worker_first, true)
+  for (const path of ['/about', '/unknown/nested/page?ref=test', '/assets/missing.js', '/404', '/404/', '/404.html']) {
+    const response = await send(path)
+    assert.equal(response.status, 404, path)
+    assert.equal(response.headers.get('location'), null)
+    const html = await response.text()
+    assert.match(html, /<h1>Page not found<\/h1>/)
+    assert.match(html, /name="robots" content="noindex"/)
+    assert.match(html, /href="\/"/)
+    assert.doesNotMatch(html, /<script|id="root"/)
   }
-  assert.equal(await (await send('/about')).text(), read('index.html'))
+  const head = await send('/missing', { method: 'HEAD' })
+  assert.equal(head.status, 404)
+  assert.equal(head.body, null)
+})
+
+test('preserve static assets, counters and redirects while keeping HTML off discovery paths', async () => {
+  for (const path of ['/.well-known/missing', '/api/missing', '/mcp/missing']) {
+    const response = await send(path)
+    assert.equal(response.status, 404)
+    assert.equal(response.body, null)
+  }
+  for (const path of ['robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'zayarnaing-cv.pdf']) {
+    const response = await send('/' + path)
+    assert.equal(response.status, 200)
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), readFileSync(asset(path)))
+  }
   assert.deepEqual(await json('/api/views'), { views: 8 })
   assert.deepEqual(await (await send('/api/views', { method: 'POST' })).json(), { views: 9 })
   const redirect = await send('https://portfolio.workers.dev/foo?bar=baz')

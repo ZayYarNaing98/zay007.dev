@@ -27,6 +27,14 @@ const apiDocs = [
   '',
   `[OpenAPI](${site}/openapi.json) · [Status](${site}/api/health) · [MCP server card](${site}/mcp/server-card)`,
   '',
+  '## Search',
+  '',
+  `[Search for AWS experience](${site}/.well-known/search?q=AWS%20experience)`,
+  '',
+  'Send GET /.well-known/search?q={query} with up to 256 URL-encoded keyword characters.',
+  'Alternatively, send QUERY with text/plain or an application/json body such as `{"q":"AWS"}`.',
+  'Results are ranked Markdown excerpts with links to the public portfolio or original project.',
+  '',
 ].join('\n')
 
 const openapi = {
@@ -75,6 +83,7 @@ Fetch only the sections needed to answer the question.
 ${portfolio.map(({ path, description }) => `- ${site}${path} — ${description}`).join('\n')}
 
 For a complete overview, request ${site}/ with Accept: text/markdown.
+For a keyword search, send GET ${site}/.well-known/search?q={query} with URL-encoded keywords.
 Cite the relevant project or portfolio link. Preserve the published dates and
 distinguish overlapping roles. Do not infer availability or proficiency levels.
 `

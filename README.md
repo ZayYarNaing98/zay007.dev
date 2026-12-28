@@ -15,7 +15,7 @@ Source: [github.com/ZayYarNaing98/zay007.dev](https://github.com/ZayYarNaing98/z
 ## Features
 
 - Animated Linux terminal background (`zayyarnaing@zay007:~$`)
-- Eight themes to pick from, each with its own layout, animation and tab icon: Mystic (default), Anime, Spider, Alien, Robo Cat, Bat, Banana and Frost
+- Eight themes to pick from, each with its own layout, animation and tab icon: Mystic (default), Anime, Spider, Alien, Doomsday, Bat, Banana and Frost
 - Dark / light mode for both, following the system setting
 - Fully responsive — mobile, tablet, desktop
 - Monospace design with purple accent theme
@@ -34,7 +34,7 @@ npm run preview    # preview production build
 ## Update Content
 
 Edit `src/data.ts` to update the site, Markdown, public API and agent tools together.
-The build creates `llms.txt`, the sitemap and the pre-rendered homepage.
+The build creates `llms.txt`, the sitemap and the HTML and Markdown versions of the homepage.
 
 ## Agent access
 
@@ -44,6 +44,7 @@ Both versions advertise the catalogs in HTTP `Link` headers. The crawler policy 
 
 | Resource | Path |
 | --- | --- |
+| Keyword search | `/.well-known/search?q=AWS%20experience` |
 | API documentation and OpenAPI description | `/api`, `/openapi.json` |
 | Public JSON | `/api/profile`, `/api/projects`, `/api/experience`, `/api/skills`, `/api/resume` |
 | API catalog and agent manifest | `/.well-known/api-catalog`, `/.well-known/ai-catalog.json` |
@@ -53,6 +54,21 @@ Both versions advertise the catalogs in HTTP `Link` headers. The crawler policy 
 The five tools in `src/portfolio.ts` read public information without credentials or
 arguments. They run over MCP and in browsers with WebMCP support. The view
 counter remains separate.
+
+### Search for Agents
+
+The Worker searches the public profile, facts, links, projects, jobs and skills
+from `src/data.ts`. It returns up to six ranked Markdown excerpts with source links.
+The HTML meta tags and Markdown front matter both point to this endpoint.
+No separate search service or dashboard setting is needed.
+
+```bash
+curl --get https://zayarnaing.com/.well-known/search --data-urlencode 'q=AWS experience'
+```
+
+Use up to 256 characters. The endpoint also accepts HTTP `QUERY` with a plain
+text body or a JSON object such as `{"q":"Terraform"}`. A search with no matches
+returns a Markdown message and HTTP 200.
 
 ## Deploy and verify
 

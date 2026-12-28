@@ -65,11 +65,22 @@ const jsonLdTag =
   JSON.stringify(jsonLd) +
   '</script>'
 
+// Advertise the same keyword search in HTML and the negotiated Markdown.
+const search = {
+  endpoint: SITE + '/.well-known/search?q={query}',
+  method: 'GET',
+  instructions: 'Search the portfolio by technology, role, company or project. URL-encode the keywords in q for ranked Markdown results.',
+  documentation: SITE + '/api#search',
+}
+const searchTags = Object.entries(search)
+  .map(([key, value]) => `<meta name="agent:${key}" content="${value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}" />`)
+  .join('\n')
+
 // 3. Inject pre-rendered markup + structured data into index.html.
 let html = readFileSync(indexPath, 'utf8')
 const appHtml = render()
 html = html.replace('<!--ssr-outlet-->', appHtml)
-html = html.replace('<!--ssr-head-->', jsonLdTag)
+html = html.replace('<!--ssr-head-->', searchTags + '\n' + jsonLdTag)
 writeFileSync(indexPath, html)
 
 // 4. llms.txt — the emerging standard for an agent-readable site summary.
@@ -98,6 +109,15 @@ const llms = [
   '',
 ].join('\n')
 writeFileSync(join(distDir, 'llms.txt'), llms)
+const homepageMarkdown = [
+  '---',
+  'agent:',
+  ...Object.entries(search).map(([key, value]) => `  ${key}: ${JSON.stringify(value)}`),
+  '---',
+  '',
+  llms,
+].join('\n')
+writeFileSync(join(distDir, 'index.md'), homepageMarkdown)
 
 // 5. sitemap.xml
 const sitemap =
@@ -111,5 +131,5 @@ writeFileSync(join(distDir, 'sitemap.xml'), sitemap)
 rmSync(ssrOut, { recursive: true, force: true })
 
 console.log(
-  `postbuild: pre-rendered ${indexPath} and wrote llms.txt + sitemap.xml`,
+  `postbuild: pre-rendered ${indexPath} and wrote index.md, llms.txt and sitemap.xml`,
 )

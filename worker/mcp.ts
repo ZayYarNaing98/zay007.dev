@@ -1,5 +1,6 @@
 import { inputSchema, portfolio } from '../src/portfolio'
 import { serverInfo } from './discovery'
+import { readBody } from './read-body'
 
 // Stateless Streamable HTTP. All five tools read public data and take no arguments.
 const current = '2026-07-28'
@@ -16,23 +17,6 @@ function isObject(value: unknown): value is Record<string, unknown> {
 }
 
 const maxBytes = 64 * 1024
-
-async function readMessage(body: ReadableStream<Uint8Array>) {
-  const reader = body.getReader()
-  const decoder = new TextDecoder()
-  let bytes = 0
-  let text = ''
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) return JSON.parse(text + decoder.decode()) as unknown
-    bytes += value.byteLength
-    if (bytes > maxBytes) {
-      await reader.cancel()
-      throw new RangeError()
-    }
-    text += decoder.decode(value, { stream: true })
-  }
-}
 
 export async function handleMcp(request: Request): Promise<Response> {
   const { method, headers } = request
@@ -56,7 +40,7 @@ export async function handleMcp(request: Request): Promise<Response> {
 
   let message: unknown
   try {
-    message = request.body && await readMessage(request.body)
+    message = request.body && JSON.parse(await readBody(request.body, maxBytes))
   } catch (error) {
     if (error instanceof RangeError) return new Response(null, { status: 413 })
     return fail(-32700, 'Parse error')

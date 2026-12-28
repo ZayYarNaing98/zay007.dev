@@ -1,6 +1,7 @@
 import { data } from '../src/data'
 import { discoveryLinks, discoveryResponse } from './discovery'
 import { handleMcp } from './mcp'
+import { handleSearch } from './search'
 
 interface ViewsService {
   get(): Promise<number>
@@ -29,9 +30,9 @@ function wantsMarkdown(accept: string) {
 
 async function homepage(request: Request, env: Env) {
   const markdown = wantsMarkdown(request.headers.get('Accept') ?? '')
-  const asset = markdown ? new Request(new URL('/llms.txt', request.url), request) : request
+  const asset = markdown ? new Request(new URL('/index.md', request.url), request) : request
   const response = await env.ASSETS.fetch(asset)
-  // A missing build artifact can otherwise fall back to the SPA's index.html.
+  // Don't label HTML as Markdown if the negotiated asset is unavailable.
   if (markdown && response.ok && response.headers.get('Content-Type')?.includes('text/html')) {
     return new Response(null, { status: 503 })
   }
@@ -59,7 +60,7 @@ async function handleViews(request: Request, env: Env): Promise<Response> {
 }
 
 export default {
-  fetch(request: Request, env: Env): Promise<Response> | Response {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
     if (url.hostname.endsWith('.workers.dev')) {
       return Response.redirect(data.url + url.pathname + url.search, 301)
@@ -67,10 +68,16 @@ export default {
     const path = url.pathname
     if (path === '/api/views') return handleViews(request, env)
     if (path === '/mcp') return handleMcp(request)
-    if (path === '/' && (request.method === 'GET' || request.method === 'HEAD')) {
-      return homepage(request, env)
+    if (path === '/.well-known/search') return handleSearch(request, url)
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      if (path === '/') return homepage(request, env)
+      // Cloudflare normally serves the error template itself at /404 with a 200.
+      if (path === '/404' || path === '/404/' || path === '/404.html') {
+        const page = await env.ASSETS.fetch(new Request(new URL('/404', url), { method: request.method }))
+        return new Response(page.body, { status: 404, headers: page.headers })
+      }
     }
-    // Reserve machine-readable routes before the static SPA fallback.
+    // Unknown machine-readable routes must not receive the HTML error page.
     if (path === '/api' || path.startsWith('/api/') || path.startsWith('/.well-known/') ||
         path.startsWith('/mcp/') || path === '/openapi.json') {
       return discoveryResponse(path, request.method)

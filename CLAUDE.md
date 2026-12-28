@@ -52,14 +52,13 @@ Two CSS files, no CSS framework:
 
 ### Themes
 
-Two independent choices on `<html>`: `data-style` (the look: `mystic`, the default, `anime`, `spider`, `alien`, `robocat`, `bat`, `banana` or `frost`) and `data-theme` (`dark` or `light`). The inline script in `index.html` sets both before first paint and `src/theme.ts` keeps them in sync; the browser bar colours are in both files.
+Two independent choices on `<html>`: `data-style` (the look: `mystic`, the default, `anime`, `spider`, `alien`, `doomsday`, `bat`, `banana` or `frost`) and `data-theme` (`dark` or `light`). The inline script in `index.html` sets both before first paint and `src/theme.ts` keeps them in sync; the browser bar colours are in both files.
 
 - `mystic`: the spell-circle look described below. It is also what gets pre-rendered.
 - `anime`: an original manga-panel scene (`src/AnimeHero.tsx`, inline SVG coloured by CSS variables), falling petals (`src/Petals.tsx`) and overrides in `src/anime.css`.
 - `spider`: a hooded hero swinging over a comic-book city (`src/SpiderHero.tsx`, which also draws the page's webs) and `src/spider.css`.
 - `alien`: a wrist device whose dial cycles through creatures (`src/AlienHero.tsx`) and `src/alien.css`.
-
-- `robocat`: a robot cat on a propeller (`src/RoboCatHero.tsx`) and `src/robocat.css`.
+- `doomsday` uses an original eclipse and clock (`src/DoomsdayHero.tsx` and `src/doomsday.css`).
 - `bat`: a caped figure over a gothic city (`src/BatHero.tsx`) and `src/bat.css`.
 - `banana`: bananas working a conveyor belt (`src/BananaHero.tsx`) and `src/banana.css`.
 - `frost`: a fox made of ice crystals under the aurora (`src/FrostHero.tsx`) and `src/frost.css`.

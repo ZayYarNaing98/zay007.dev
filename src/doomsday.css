@@ -1,0 +1,154 @@
+/* Doomsday. An emerald sky, a brass clock and silver type. */
+[data-style="doomsday"] {
+  --terminal-bg: #04100e;
+  --fg: #e0ede8;
+  --muted: #a2bcb0;
+  --border: #34554a;
+  --tag-bg: #102c24;
+  --tag-fg: #bcf4d9;
+  --accent: #64ebae;
+  --link: #80edbe;
+  --link-hover: #fff5d1;
+  --on-accent: #041a10;
+  --ok: #71efab;
+  --surface: #0a201b;
+  --rune-gold: #e4be7c;
+  --clock-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='14' stroke-dasharray='18 4'/%3E%3Ccircle cx='16' cy='16' r='10.5'/%3E%3Cpath d='M16 8v8l-5-5m5 5v6'/%3E%3C/svg%3E");
+}
+[data-style="doomsday"][data-theme="light"] {
+  --terminal-bg: #e5f1e9;
+  --fg: #0e2b23;
+  --muted: #435f54;
+  --border: #a3beb2;
+  --tag-bg: #cde5d9;
+  --tag-fg: #133c30;
+  --accent: #006244;
+  --link: #006043;
+  --link-hover: #0b302b;
+  --on-accent: #fffef2;
+  --ok: #006244;
+  --surface: #f6faf5;
+  --rune-gold: #79511c;
+}
+
+[data-style="doomsday"] body::before {
+  background:
+    radial-gradient(ellipse 40% 55% at 72% 32%, #08704d69, transparent),
+    radial-gradient(ellipse 40% 85% at 0 70%, #14433150, transparent),
+    linear-gradient(#04100e, #020b09);
+}
+[data-style="doomsday"][data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 40% 55% at 72% 32%, #8cc4ac, transparent),
+    linear-gradient(#e5f1e9, #fcf8ed);
+}
+
+.doomsday-hero {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font-family: Georgia, 'Times New Roman', serif;
+  pointer-events: none;
+}
+@keyframes dd-turn { to { transform: rotate(360deg); } }
+@keyframes dd-pulse { to { opacity: .48; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* The SVG viewBox is centred on (0, 0). */
+  .dd-orbit, .dd-second { transform-origin: 0 0; }
+  .dd-orbit { animation: dd-turn 90s linear infinite reverse; }
+  .dd-second { animation: dd-turn 60s steps(60) -53s infinite; }
+  .dd-glow { animation: dd-pulse 2.8s ease-in-out infinite alternate; }
+}
+
+/* A two-column introduction, then a pair of ruled lists. */
+[data-style="doomsday"] .portfolio {
+  --cyan: var(--accent);
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 48px;
+}
+[data-style="doomsday"] .portfolio > * { grid-column: 1 / -1; }
+[data-style="doomsday"] .hero-section {
+  grid-template-columns: 1fr 1.12fr;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+[data-style="doomsday"] .hero-copy { padding: 0; }
+[data-style="doomsday"] .about-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 3.7vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  text-shadow: none;
+}
+[data-style="doomsday"] .about-title {
+  color: var(--rune-gold);
+  font-size: 13px;
+  font-weight: 600;
+  max-width: none;
+}
+[data-style="doomsday"] .about-bio { font-size: 15px; line-height: 1.8; }
+[data-style="doomsday"] .about-avatar {
+  width: 98px;
+  height: 98px;
+  object-position: 50% 20%;
+  border: 2px solid var(--terminal-bg);
+  border-radius: 50%;
+}
+[data-style="doomsday"] .avatar-3d::before {
+  border-radius: 50%;
+  border-color: var(--rune-gold);
+  inset: -4px;
+  transform: translateZ(-5px);
+}
+[data-style="doomsday"] .btn { border-radius: 3px; box-shadow: none; }
+[data-style="doomsday"] .btn-outline { color: var(--rune-gold); border-color: currentColor; }
+[data-style="doomsday"] .section:not(.hero-section) {
+  padding: 24px 0 0;
+  margin-bottom: 44px;
+  border-top: 1px solid var(--border);
+}
+[data-style="doomsday"] .section-heading {
+  color: var(--rune-gold);
+  font-size: 14px;
+  letter-spacing: .16em;
+  padding: 0;
+  border: 0;
+}
+[data-style="doomsday"] .section-heading::before {
+  width: 20px;
+  height: 20px;
+  mask-image: var(--clock-icon);
+  filter: none;
+  animation: none;
+}
+[data-style="doomsday"] .tag { border-radius: 3px; }
+[data-style="doomsday"] .project-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+[data-style="doomsday"] .project-tile:hover { border-color: var(--rune-gold); }
+[data-style="doomsday"] .project-art {
+  border-color: var(--border);
+  border-radius: 2px;
+  background: radial-gradient(circle, var(--edge), transparent 65%), var(--terminal-bg);
+}
+@media (min-width: 851px) {
+  [data-style="doomsday"] .portfolio > :is(.section-facts, .section-links) { grid-column: auto; }
+  [data-style="doomsday"] .fact { grid-template-columns: 88px 1fr; }
+}
+@media (max-width: 850px) {
+  [data-style="doomsday"] .portfolio { max-width: 650px; padding-top: 68px; }
+  [data-style="doomsday"] .hero-section { grid-template-columns: 1fr; justify-items: center; gap: 20px; }
+  [data-style="doomsday"] .doomsday-hero { order: -1; max-width: 400px; }
+}
+@media (max-width: 540px) {
+  [data-style="doomsday"] .about-header { margin-bottom: 18px; }
+  [data-style="doomsday"] .about-name { font-size: clamp(24px, 7.8vw, 34px); }
+  [data-style="doomsday"] .about-title { font-size: 12px; }
+  [data-style="doomsday"] .about-bio { font-size: 14px; }
+  [data-style="doomsday"] .about-avatar { width: 72px; height: 72px; }
+}

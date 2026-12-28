@@ -4,7 +4,7 @@ import './themes.css'
 import './anime.css'
 import './spider.css'
 import './alien.css'
-import './robocat.css'
+import './doomsday.css'
 import './bat.css'
 import './banana.css'
 import './frost.css'
@@ -12,9 +12,9 @@ import AlienHero from './AlienHero'
 import AnimeHero from './AnimeHero'
 import BananaHero from './BananaHero'
 import BatHero from './BatHero'
+import DoomsdayHero from './DoomsdayHero'
 import FrostHero from './FrostHero'
 import Petals from './Petals'
-import RoboCatHero from './RoboCatHero'
 import Scene3D from './Scene3D'
 import SpellCircle from './SpellCircle'
 import SpiderHero, { SpiderBackground } from './SpiderHero'
@@ -143,7 +143,7 @@ function background(style: Style, dark: boolean) {
           ))}
         </div>
       )
-    case 'robocat':
+    case 'doomsday':
     case 'bat':
     case 'banana':
     case 'frost':
@@ -166,8 +166,8 @@ function hero(style: Style, dark: boolean) {
       return <SpiderHero />
     case 'alien':
       return <AlienHero />
-    case 'robocat':
-      return <RoboCatHero />
+    case 'doomsday':
+      return <DoomsdayHero />
     case 'bat':
       return <BatHero />
     case 'banana':

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 // data-theme (dark or light). An inline script in index.html sets both before
 // first paint (saved choice, else the default), so these hooks only read them
 // back and keep them in sync.
-export type Style = 'mystic' | 'anime' | 'spider' | 'alien' | 'robocat' | 'bat' | 'banana' | 'frost'
+export type Style = 'mystic' | 'anime' | 'spider' | 'alien' | 'doomsday' | 'bat' | 'banana' | 'frost'
 
 /** The looks on offer, in picker order. The first one is the default. */
 export const STYLES: { id: Style; label: string; swatch: [string, string] }[] = [
@@ -12,7 +12,7 @@ export const STYLES: { id: Style; label: string; swatch: [string, string] }[] = 
   { id: 'anime', label: 'Anime', swatch: ['#ff8fb8', '#4b2a78'] },
   { id: 'spider', label: 'Spider', swatch: ['#e8323c', '#2f5fd6'] },
   { id: 'alien', label: 'Alien', swatch: ['#7dff3a', '#161c18'] },
-  { id: 'robocat', label: 'Robo Cat', swatch: ['#27a3e2', '#ffd447'] },
+  { id: 'doomsday', label: 'Doomsday', swatch: ['#14b985', '#e4be7c'] },
   { id: 'bat', label: 'Bat', swatch: ['#17181c', '#f5c518'] },
   { id: 'banana', label: 'Banana', swatch: ['#ffdb3a', '#2f6fd0'] },
   { id: 'frost', label: 'Frost', swatch: ['#c4ecfb', '#2a6f98'] },
@@ -45,7 +45,7 @@ const BAR: Record<Style, { dark: string; light: string }> = {
   anime: { dark: '#10132e', light: '#8fd0f5' },
   spider: { dark: '#0a1130', light: '#b9d6ff' },
   alien: { dark: '#050b07', light: '#e9f7e6' },
-  robocat: { dark: '#0c2a4d', light: '#bfe8ff' },
+  doomsday: { dark: '#04100e', light: '#e5f1e9' },
   bat: { dark: '#08090c', light: '#d4d7dc' },
   banana: { dark: '#121d3b', light: '#fff7d1' },
   frost: { dark: '#071722', light: '#dff0f8' },
